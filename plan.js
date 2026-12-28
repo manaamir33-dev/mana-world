@@ -109,7 +109,7 @@ days['2026-12-31']={name:'يوم السحب والعصب',min:165,effort:'6 من
   {k:'face',move:'facePull',dose:'2 × 12 لـ 15',rows:sets(2,kr),rest:60},
   {k:'cope',move:'copenhagen',dose:'2 × 15 لـ 20 ثانية كل ناحية. وجع في الضامة؟ وقّف',rows:sidesets(2,sec(20)),rest:45,why:'الضامة هي اللي بتشيل الرجل العالية.'},
   ]),...G('نَفَس، وخلصت',[
-  {k:'burst',title:'Bike Bursts',move:'bike',dose:'4 مرات: 20 ثانية سريع، 80 ثانية سهل',rows:[{k:'x',l:'4 مرات',work:20,off:80,n:4}],why:'هجمة، راحة، هجمة. زي الماتش.'},
+  {k:'burst',move:'bikeFast',dose:'4 مرات: 20 ثانية سريع، 80 ثانية سهل',rows:[{k:'x',l:'4 مرات',work:20,off:80,n:4}],why:'هجمة، راحة، هجمة. زي الماتش.'},
   {k:'hang',move:'deadHang',dose:'2 × 20 لـ 40 ثانية',rows:sets(2,sec(40)),rest:45}])]},
  {name:'سكيل على الأرض',min:60,effort:'3 من 10',items:[...G('رجل مفرودة',[
   {k:'floorF',move:'legLift',dose:'6 دقايق: عدّات بطيئة، بدّل بين الرجلين',rows:time(6),why:'نفس قوة الارتفاع، من غير تعب على الكاحل.'},
@@ -174,9 +174,9 @@ days[D[1]]={name:'يوم النَفَس',min:180,effort:'3 من 10 طول الي
 days[D[2]]={name:'يوم الهجمات',min:180,effort:w==1?'6 من 10 في الأول، و3 من 10 في السكيل':'8 من 10 في الأول، و3 من 10 في السكيل',cue:w==1?'هجمة، راحة، هجمة. كلهم بنفس السرعة.':'أول شغل تقيل في المعسكر. الرابعة تطلع بنفس سرعة الأولى.',
  parts:[{name:'هجمات وإيد',why:'هجوم متكرر، وبانش شمال',min:90},{name:'بوش وكور',why:'الرجل القدّامية تفضل عالية وناشفة',min:90,brk:apart}],
  rounds:[{name:'هجمات',min:90,items:[...G('الكاحل',ankle(0)),...G('هجمات على العجلة',[bike(5,'5 دقايق سهلة، وآخر دقيقة أسرع',{k:'bike'}),
-   w==1?{k:'burst',title:'Bike Bursts',move:'bike',dose:'8 مرات: 20 ثانية سريع، 60 ثانية سهل',rows:[{k:'x',l:'8 مرات',work:20,off:60,n:8}],why:'هجمة، راحة، هجمة. زي الماتش.'}
-       :{k:'hard',title:'Bike, 4 × 3 min',move:'bike',dose:'4 مرات: 3 دقايق جامد ومش قادر تتكلم، و3 دقايق سهل. لو الأيام السهلة كانت تقيلة عليك، اعمل 8 × 20 ثانية بدالها',rows:[{k:'x',l:'4 مرات',work:180,off:180,n:4}],why:'الراوند التالت بيتكسب من النَفَس ده.'},
-   bike(w==1?15:10,null,{k:'bike2',title:'Bike سهل'})]),
+   w==1?{k:'burst',move:'bikeFast',dose:'8 مرات: 20 ثانية سريع، 60 ثانية سهل',rows:[{k:'x',l:'8 مرات',work:20,off:60,n:8}],why:'هجمة، راحة، هجمة. زي الماتش.'}
+       :{k:'hard',move:'bikeHard',dose:'4 مرات: 3 دقايق جامد ومش قادر تتكلم، و3 دقايق سهل. لو الأيام السهلة كانت تقيلة عليك، اعمل 8 × 20 ثانية بدالها',rows:[{k:'x',l:'4 مرات',work:180,off:180,n:4}],why:'الراوند التالت بيتكسب من النَفَس ده.'},
+   bike(w==1?15:10,null,{k:'bike2'})]),
   ...G('خطوات وإيد',[lines(w==1?6:4),{k:'cablePunch',move:'cablePunch',dose:'3 شمال و2 يمين، 8 لـ 10. بسرعة لقدّام وبهدوء لورا',rows:sidesets(2,kr,3),rest:60,why:'الوسط يلفّ الأول، والإيد تطلع وراه.'},
    {k:'punch',move:'leftPunch',dose:'8 دقايق على الشنطة: مرخي، ناشف لحظة اللمس، مرخي',rows:time(8),why:'ناشف لحظة اللمس بس. ده «العصب».'}]),
   ...done(ninety(8),stretch('stretch',8,1,'fig4','butter','flexor','calf'))]},
@@ -214,7 +214,7 @@ days[D[5]]={name:'يوم السحب والعصب',min:180,effort:'6 من 10 في
   ...G('العصب',[{k:'splitHold',move:'splitHold',dose:'20 لـ 30 ثانية: 3 واليمين قدّام، 2 والشمال قدّام',rows:sidesets(3,sec(30),2),rest:45,why:'رجل واقفة ما بتتنيش تحت الضغط.'},{k:'birdDog',move:'birdDog',dose:'3 × 10 ثواني كل ناحية',rows:sidesets(3,{hold:10}),rest:20,why:'ضهر ناشف وإنت رافع رجلك.'},{k:'splank',move:'sidePlank',dose:'3 وبعدين 2 وبعدين 1، كل ثبات 10 ثواني، كل ناحية',rows:both(),rest:30}]),
   ...G('ضهر وكتف، بدّل بينهم',[lift('pulldown','pulldown',3,`3 × 8 لـ 10. ${w==2?up:'فاضل عندك 3'}`),{k:'lateral',move:'lateral',dose:'2 × 12 لـ 15',rows:sets(2,kr),rest:60,why:'كتف أعرض وجارد ما بينزلش.'},lift('row','chestRow',3,`3 × 8 لـ 10. ${w==2?up:'فاضل عندك 3'}`),{k:'face',move:'facePull',dose:'2 × 12 لـ 15',rows:sets(2,kr),rest:60}]),
   ...G('الضامة',[{k:'cope',move:'copenhagen',dose:'2 × 15 لـ 20 ثانية كل ناحية. وجع في الضامة؟ وقّف',rows:sidesets(2,sec(20)),rest:45,why:'الضامة هي اللي بتشيل الرجل العالية.'},...(w==2?[calfIso]:[])]),
-  ...G('نَفَس',[w==1?{k:'burst',title:'Bike Bursts',move:'bike',dose:'4 مرات: 30 ثانية سريع، 90 ثانية سهل',rows:[{k:'x',l:'4 مرات',work:30,off:90,n:4}],why:'هجمة، راحة، هجمة. زي الماتش.'}:{k:'burst',title:'Bike Bursts',move:'bike',dose:'6 مرات: 20 ثانية سريع، 60 ثانية سهل',rows:[{k:'x',l:'6 مرات',work:20,off:60,n:6}],why:'هجمة، راحة، هجمة. زي الماتش.'},{k:'hang',move:'deadHang',dose:'2 × 20 لـ 40 ثانية',rows:sets(2,sec(40)),rest:45}]),...done(stretch('stretch',8,1,'flexor','fig4','butter','calf'))]},
+  ...G('نَفَس',[w==1?{k:'burst',move:'bikeFast',dose:'4 مرات: 30 ثانية سريع، 90 ثانية سهل',rows:[{k:'x',l:'4 مرات',work:30,off:90,n:4}],why:'هجمة، راحة، هجمة. زي الماتش.'}:{k:'burst',move:'bikeFast',dose:'6 مرات: 20 ثانية سريع، 60 ثانية سهل',rows:[{k:'x',l:'6 مرات',work:20,off:60,n:6}],why:'هجمة، راحة، هجمة. زي الماتش.'},{k:'hang',move:'deadHang',dose:'2 × 20 لـ 40 ثانية',rows:sets(2,sec(40)),rest:45}]),...done(stretch('stretch',8,1,'flexor','fig4','butter','calf'))]},
  {name:'سكيل على الأرض',min:60,effort:easy2,items:[...G('رجل مفرودة',floorLegs(6)),...G('مرونة',[ninety(7),cars(6),{k:'m.book',move:'openBook',dose:'7 دقايق، بدّل الناحية',rows:time(7),why:'صدر بيلفّ يعني وسط حر في الركلة.'}]),...G('كور',[{k:'pallof',move:'pallof',dose:'2 × 10 خفيف كل ناحية',rows:sidesets(2),rest:30,why:'بيزقّك وإنت ما بتلفّش.'}]),
   ...G('مذاكرة',[{k:'shots',title:'3 لقطات من ركلاتك',dose:'10 دقايق: اختار 3 صور ثابتة من فيديوهات الأسبوع: الركبة، اللمسة، النزلة. قول إنت شايف إيه الأول وابعتهم في الشات',rows:one()},firstAttack])]},
  walkEnd(20,'سريع، وإنت قادر تتكلم',stretch('stretch2',10,1,'fig4','butter','flexor','ham'))]};
