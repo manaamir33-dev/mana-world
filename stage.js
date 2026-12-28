@@ -1,6 +1,6 @@
 /* stage.js: the dark hall. Light, floor, equipment, the light trail and the camera. */
 import * as T from './three.js';
-import {unpack,makeBody} from './athlete.js?v=1228212230';
+import {unpack,makeBody} from './athlete.js?v=1228213318';
 const Rig=globalThis.Rig,D2R=Math.PI/180,V=a=>new T.Vector3(a[0],a[1],a[2]);
 export const LOOK={bg:0x07090f,floor:0x0b0e16,accent:0xffa24a};
 
@@ -20,27 +20,27 @@ function maskOf(geo,m,side,cloth){const p=geo.attributes.position.array,n=geo.at
 
 const NOISE=`float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}`;
-function skinMat(kind,U){const m=new T.MeshStandardMaterial({vertexColors:true,roughness:1,metalness:0});
+function skinMat(kind,U){const top=kind=='top';if(top)kind='cloth';const m=new T.MeshStandardMaterial({vertexColors:true,roughness:1,metalness:0});
   m.onBeforeCompile=s=>{Object.assign(s.uniforms,U);
-    s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec2 extra;attribute float glow;varying vec2 vEx;varying float vGl;varying vec3 vBP;').replace('#include <begin_vertex>','#include <begin_vertex>\nvEx=extra;vGl=glow;vBP=position;\n#ifdef USE_COLOR\nvColor.rgb*=vColor.rgb;\n#endif\n');
-    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vEx;varying float vGl;varying vec3 vBP;uniform vec3 uKey,uAcc;uniform float uGlow,uGrey;'+NOISE)
+    s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec2 extra;attribute float glow;'+(top?'uniform vec3 uFx[2];varying float vCut;':'')+'varying vec2 vEx;varying float vGl;varying vec3 vBP;').replace('#include <begin_vertex>','#include <begin_vertex>\nvEx=extra;vGl=glow;vBP=position;\n'+(top?'{vec2 q=normalize(position.xz+vec2(1.,0.));float u=smoothstep(-5.,5.,position.z);float s=mix(uFx[1].z*smoothstep(-.35,.45,dot(q,uFx[1].xy)),uFx[0].z*smoothstep(-.35,.45,dot(q,uFx[0].xy)),u);vec3 w=mix(uFx[1],uFx[0],u);vCut=mix(70.,mix(98.6,94.5,smoothstep(.35,.85,abs(w.y))),s)*step(abs(position.z),24.);}\n':'')+'#ifdef USE_COLOR\nvColor.rgb*=vColor.rgb;\n#endif\n');
+    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\n'+(top?'varying float vCut;':'')+'varying vec2 vEx;varying float vGl;varying vec3 vBP;uniform vec3 uKey,uAcc;uniform float uGlow,uGrey;'+NOISE)
       .replace('#include <roughnessmap_fragment>',`float roughnessFactor=vEx.y;${kind=='skin'?'float por=n3(vBP*7.)*.6+n3(vBP*17.)*.4;roughnessFactor=clamp(roughnessFactor+(por-.5)*.14,.2,1.);':''}`)
       .replace('#include <normal_fragment_maps>',kind=='skin'?`{float b=(n3(vBP*9.)+.5*n3(vBP*21.));vec3 dx=dFdx(-vViewPosition),dy=dFdy(-vViewPosition);vec3 r1=cross(dy,normal),r2=cross(normal,dx);float dt=dot(dx,r1);vec3 gr=sign(dt)*(dFdx(b)*r1+dFdy(b)*r2);normal=normalize(abs(dt)*normal-.014*gr);}`:kind=='cloth'?`{float b=n3(vBP*vec3(6.,2.,6.))+n3(vBP*13.)*.5;vec3 dx=dFdx(-vViewPosition),dy=dFdy(-vViewPosition);vec3 r1=cross(dy,normal),r2=cross(normal,dx);float dt=dot(dx,r1);vec3 gr=sign(dt)*(dFdx(b)*r1+dFdy(b)*r2);normal=normalize(abs(dt)*normal-.013*gr);}`:'')
-      .replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb=mix(diffuseColor.rgb,vec3(dot(diffuseColor.rgb,vec3(.3,.5,.2)))*vec3(1.02,.96,.96),uGrey);')
+      .replace('#include <color_fragment>','#include <color_fragment>\n'+(top?'if(vBP.y<vCut)discard;\n':'')+'diffuseColor.rgb=mix(diffuseColor.rgb,vec3(dot(diffuseColor.rgb,vec3(.3,.5,.2)))*vec3(1.02,.96,.96),uGrey);')
       .replace('#include <aomap_fragment>',`float ao=vEx.x;reflectedLight.indirectDiffuse*=ao*ao;reflectedLight.indirectSpecular*=ao*ao;reflectedLight.directDiffuse*=mix(.35,1.,ao);reflectedLight.directSpecular*=ao;
       ${kind=='skin'?`{float nl=dot(normal,uKey);float s=smoothstep(-.45,.05,nl)*(1.-smoothstep(.05,.55,nl));reflectedLight.directDiffuse+=diffuseColor.rgb*vec3(.26,.07,.035)*s*ao*(1.-uGrey);}`:''}`)
       .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
       {float g=vGl*uGlow;float f=pow(1.-abs(dot(normal,normalize(vViewPosition))),1.5);${kind=='skin'?'diffuseColor.rgb=mix(diffuseColor.rgb,uAcc*.9,g*.55);totalEmissiveRadiance+=uAcc*g*(.20+.55*f);':'diffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.,.21,.035),min(1.,g*1.15));totalEmissiveRadiance+=vec3(1.,.24,.04)*g*(.16+.5*f);'}}`)};
-  m.customProgramCacheKey=()=>kind;return m}
+  m.customProgramCacheKey=()=>top?'top':kind;return m}
 
 export function makeStage(canvas,buf,opt={}){
   const r=new T.WebGLRenderer({canvas,context:opt.context,antialias:true,alpha:false,powerPreference:'high-performance'});r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.05;r.setClearColor(LOOK.bg);
   const sc=new T.Scene();sc.fog=new T.Fog(LOOK.bg,700,1500);
-  const d=unpack(buf),body=makeBody(d),U={uKey:{value:new T.Vector3()},uAcc:{value:new T.Color(LOOK.accent)},uGlow:{value:0},uGrey:{value:0}};
+  const d=unpack(buf),body=makeBody(d),U={uKey:{value:new T.Vector3()},uAcc:{value:new T.Color(LOOK.accent)},uGlow:{value:0},uGrey:{value:0},uFx:{value:[new T.Vector3(1,0,0),new T.Vector3(1,0,0)]}};
   const M=muscles(d),masks={},man=new T.Group();
   for(const k in d.geo){const g=d.geo[k],nv=g.attributes.position.count;g.setAttribute('extra',new T.BufferAttribute(g.userData.extra,2,true));g.setAttribute('glow',new T.BufferAttribute(new Float32Array(nv),1));
-    const m=new T.SkinnedMesh(g,skinMat(k=='body'?'skin':k=='eyes'?'eye':'cloth',U));m.bindMode='detached';m.bind(body.skeleton,new T.Matrix4());m.frustumCulled=false;m.castShadow=k!='eyes';m.receiveShadow=true;m.name=k;man.add(m)}
-  sc.add(man);
+    const m=new T.SkinnedMesh(g,skinMat(k=='body'?'skin':k=='eyes'?'eye':k=='top'?'top':'cloth',U));m.bindMode='detached';m.bind(body.skeleton,new T.Matrix4());m.frustumCulled=false;m.castShadow=k!='eyes';m.receiveShadow=true;m.name=k;man.add(m)}
+  const tails=man.children.find(m=>m.name=='tails');sc.add(man);
   /* light: one spot on him, two edges from behind, almost nothing else */
   const key=new T.SpotLight(0xfff1e2,1,0,.42,.75,0);key.castShadow=true;key.shadow.mapSize.set(opt.shadow||1536,opt.shadow||1536);key.shadow.bias=-.0006;key.shadow.normalBias=1.2;key.shadow.radius=5;key.shadow.camera.near=150;key.shadow.camera.far=900;sc.add(key,key.target);
   const rimL=new T.DirectionalLight(0xa9c6ff,1),rimR=new T.DirectionalLight(0xffffff,1),fill=new T.DirectionalLight(0x8fa6d8,1),hemi=new T.HemisphereLight(0x33415f,0x05060a,1);sc.add(rimL,rimL.target,rimR,rimR.target,fill,fill.target,hemi);
@@ -132,7 +132,7 @@ void main(){vec2 q=vW.xz-ctr.xz;float r=length(q);float g=n3(vec3(vW.xz*1.7,0.))
     bad(on){U.uGrey.value=on?.85:0;back.material.uniforms.red.value=on?.38:0;rimL.color.set(on?0xff5a5a:0xa9c6ff);fU.tint.value.set(on?0xc0aab0:0xa9b6d6)},
     glow(list,amt){const key_=(list||[]).join();if(key_!=st._g){st._g=key_;for(const part of['body','trousers','top']){const G=d.geo[part];if(!G)continue;const g=G.attributes.glow,a=g.array;a.fill(0);for(const n of list||[]){const s=/[RL]$/.test(n)?n.slice(-1):'',b=s?n.slice(0,-1):n;if(!M[b])continue;for(const q of s?[s]:['R','L']){const id=part+b+q,mk=masks[id]||(masks[id]=maskOf(G,M[b],q=='R'?1:-1,part!='body'));for(let i=0;i<a.length;i++)if(mk[i]>a[i])a[i]=mk[i]}}g.needsUpdate=true}}U.uGlow.value=amt},
     wear(def){for(const m of man.children)if(m.name=='blind')m.visible=!!def.blind;else if(m.name=='shoes')m.visible=!!def.shoes},
-    pose(J){body.pose(J);man.updateMatrixWorld()},gear,trail,
+    pose(J){body.pose(J);if(tails)tails.visible=J.p[1]<114;/* in the air they are tucked away *//* a raised thigh takes the front of the skirt up with it */for(const s of['R','L']){const h=Rig.norm(Rig.sub(J['K'+s],J['H'+s])),a=Math.acos(Math.max(-1,Math.min(1,-(h[0]*J.P.u[0]+h[1]*J.P.u[1]+h[2]*J.P.u[2]))))/D2R;const dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],x=dt(h,J.P.f),z=dt(h,J.P.r),n=Math.hypot(x,z)||1;U.uFx.value[s=='R'?0:1].set(x/n,z/n,T.MathUtils.smoothstep(a,40,76))}man.updateMatrixWorld()},gear,trail,
     render(){U.uKey.value.copy(key.position).sub(key.target.position).normalize().transformDirection(cam.matrixWorldInverse);
       /* mirror pass; every other frame on a slow phone */
       if(st.lite&&(st._f=(st._f||0)+1)%2){r.render(sc,cam);return}
