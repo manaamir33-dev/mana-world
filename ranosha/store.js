@@ -2,7 +2,7 @@
 const Store=(()=>{
 const API='https://ecskijiruwesuwveheil.supabase.co/rest/v1/rpc/',PUB='sb_publishable_Uqx0HiIy5SNBFIZgW5n5ag_IOrvqiGP';
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem('rn.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('rn.'+k,JSON.stringify(v))}catch{}},del(k){try{localStorage.removeItem('rn.'+k)}catch{}}};
-const COL=['days','sessions','ideas','app'];
+const COL=['days','sessions','ideas','app','review'];
 let token=ls.get('token',null),role=ls.get('role',null),srv=ls.get('srv',{}),pend=ls.get('pend',{}),since=ls.get('since',null),busy={},off=false,subs=[],pics={};
 for(const c of COL)srv[c]??={};
 const say=()=>subs.forEach(f=>f());
@@ -30,6 +30,7 @@ addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});addEventLi
 return{ls,get,ids,put,sync,on:f=>subs.push(f),role:()=>role,signed:()=>!!token,ready:()=>!!since,off:()=>off,pending:()=>Object.keys(pend).length,
  enter:code=>open('rn_enter',{code}),join:(invite,code)=>open('rn_join',{invite,code}),
  async leave(){const t=token;wipe();say();try{await rpc('rn_leave',{token:t})}catch{}},
+ hook:key=>rpc('rn_hook',key?{token,key}:{token}),
  upload:data=>rpc('rn_pic_put',{token,data},60000),
  pic(id){return pics[id]??=rpc('rn_pic',{token,id},40000).then(d=>{if(!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(d||''))throw 0;return d}).catch(()=>{delete pics[id];return null})}}
 })();
