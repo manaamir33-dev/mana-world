@@ -1,6 +1,6 @@
 /* stage.js: the dark hall. Light, floor, equipment, the light trail and the camera. */
 import * as T from './three.js';
-import {unpack,makeBody} from './athlete.js?v=1228210412';
+import {unpack,makeBody} from './athlete.js?v=1228211055';
 const Rig=globalThis.Rig,D2R=Math.PI/180,V=a=>new T.Vector3(a[0],a[1],a[2]);
 export const LOOK={bg:0x07090f,floor:0x0b0e16,accent:0xffa24a};
 
@@ -8,14 +8,14 @@ export const LOOK={bg:0x07090f,floor:0x0b0e16,accent:0xffa24a};
 function muscles(b){const J=b.J,h=J['upperleg01.R'][0],k=J['lowerleg01.R'][0],a=J['foot.R'][0],t=J['toe2-1.R'][0],sh=J['upperarm01.R'][0],el=J['lowerarm01.R'][0],wr=J['wrist.R'][0],hy=h[1];
   const L=(p,q,u,o=[0,0,0])=>[p[0]+(q[0]-p[0])*u+o[0],p[1]+(q[1]-p[1])*u+o[1],p[2]+(q[2]-p[2])*u+o[2]];
   return{quad:[[L(h,k,.2,[5,0,1]),L(h,k,.86,[5,0,0])],8,[1,0,.25]],ham:[[L(h,k,.22,[-6,0,0]),L(h,k,.9,[-5,0,0])],7.5,[-1,0,0]],add:[[L(h,k,.1,[0,0,-6]),L(h,k,.6,[0,0,-6])],6.5,[0,0,-1]],
-    glute:[[[-9,hy+4,8],[-9,hy-5,8]],8.5,[-1,0,.2]],sideglute:[[[-3,hy+9,13],[-2,hy+2,16]],7,[-.2,.1,1]],hip:[[[7,hy+4,8],[8,hy-5,9]],6,[1,0,.2]],
-    calf:[[L(k,a,.12,[-5,0,0]),L(k,a,.5,[-5,0,0])],6.5,[-1,0,0]],shin:[[L(k,a,.12,[3,0,2]),L(k,a,.7,[3,0,1])],4,[1,0,.6]],foot:[[a,t],6,null],
+    glute:[[[-9,hy+4,8],[-9,hy-5,8]],8.5,[-1,0,.2]],sideglute:[[[-3,hy+9,13],[-2,hy+2,16]],7,Object.assign([-.2,.1,1],{side:Object.assign([.4,.1,1],{r:11})})],hip:[[[7,hy+4,8],[8,hy-5,9]],6,[1,0,.2]],
+    calf:[[L(k,a,.12,[-5,0,0]),L(k,a,.5,[-5,0,0])],6.5,Object.assign([-1,0,0],{side:Object.assign([-.6,0,.65],{r:10.5})})],shin:[[L(k,a,.12,[3,0,2]),L(k,a,.7,[3,0,1])],4,[1,0,.6]],foot:[[a,t],6,null],
     abs:[[[10,hy+4,2],[11,hy+31,2]],8,[1,0,0]],obl:[[[2,hy+9,14],[2,hy+27,14]],7.5,[.2,0,1]],lowback:[[[-10,hy+6,4],[-11,hy+24,4]],5.5,[-1,0,0]],back:[[[-13,122,6],[-10,142,8]],8.5,[-1,0,0]],
     lat:[[[-7,116,13],[-6,132,16]],8.5,[-.8,0,.6]],chest:[[[11,131,5],[9,133,14]],8,[1,0,0]],sh:[[[sh[0],sh[1]+2,sh[2]+1],L(sh,el,.32)],8,null],tri:[[L(sh,el,.25,[-3,0,1]),L(sh,el,.85,[-3,-1,1])],5,[-1,0,.3]],
     fore:[[L(el,wr,.05),L(el,wr,.6)],6,null]}}
-function maskOf(geo,m,side){const p=geo.attributes.position.array,n=geo.attributes.normal.array,nv=p.length/3,o=new Float32Array(nv),[[A,B],r,dir]=m,ab=[B[0]-A[0],B[1]-A[1],B[2]-A[2]],l2=ab[0]**2+ab[1]**2+ab[2]**2||1;
-  for(let i=0;i<nv;i++){const x=p[i*3],y=p[i*3+1],z=p[i*3+2]*side;if(z<-2.5)continue;let t=((x-A[0])*ab[0]+(y-A[1])*ab[1]+(z-A[2])*ab[2])/l2;t=t<0?0:t>1?1:t;const d=Math.hypot(x-A[0]-ab[0]*t,y-A[1]-ab[1]*t,z-A[2]-ab[2]*t)/r;if(d>1.25)continue;
-    let w=1-T.MathUtils.smoothstep(d,.45,1.25);if(dir){const g=(n[i*3]*dir[0]+n[i*3+1]*dir[1]+n[i*3+2]*side*dir[2])/127;w*=T.MathUtils.smoothstep(g,-.05,.55)}o[i]=w}
+function maskOf(geo,m,side,cloth){const p=geo.attributes.position.array,n=geo.attributes.normal.array,nv=p.length/3,o=new Float32Array(nv),[[A,B],r,dir_]=m,dir=cloth&&dir_&&dir_.side?dir_.side:dir_,rr=dir&&dir.r||r,ab=[B[0]-A[0],B[1]-A[1],B[2]-A[2]],l2=ab[0]**2+ab[1]**2+ab[2]**2||1;
+  for(let i=0;i<nv;i++){const x=p[i*3],y=p[i*3+1],z=p[i*3+2]*side;if(z<-2.5)continue;let t=((x-A[0])*ab[0]+(y-A[1])*ab[1]+(z-A[2])*ab[2])/l2;t=t<0?0:t>1?1:t;const d=Math.hypot(x-A[0]-ab[0]*t,y-A[1]-ab[1]*t,z-A[2]-ab[2]*t)/(cloth?rr*1.2:r);if(d>1.25)continue;
+    let w=1-T.MathUtils.smoothstep(d,.45,1.25);if(dir){const g=(n[i*3]*dir[0]+n[i*3+1]*dir[1]+n[i*3+2]*side*dir[2])/127;w*=T.MathUtils.smoothstep(g,cloth?-.5:-.05,cloth?.3:.55)}o[i]=w}
   return o}
 
 const NOISE=`float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
@@ -90,7 +90,7 @@ void main(){vec2 q=vW.xz-ctr.xz;float r=length(q);float g=n3(vec3(vW.xz*1.7,0.))
      #include <colorspace_fragment>
     }`}));back.frustumCulled=false;back.renderOrder=-10;sc.add(back);
   /* equipment pool */
-  const mats={dark:new T.MeshStandardMaterial({color:0x181b22,roughness:.55,metalness:.35}),metal:new T.MeshStandardMaterial({color:0xb9bec8,roughness:.28,metalness:.95}),pad:new T.MeshStandardMaterial({color:0x20242e,roughness:.62}),wall:new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{c:{value:new T.Color(0x8fa6d8)}},vertexShader:'varying vec3 q;void main(){q=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 q;uniform vec3 c;void main(){float y=q.y+.5;vec2 e=abs(q.xz)*2.;float s=(1.-smoothstep(.35,1.,min(e.x,e.y)>.98?0.:min(e.x,e.y)));float h=1.-smoothstep(0.,.9,y);gl_FragColor=vec4(c,(.05+.16*h*h)*s*(1.-smoothstep(.55,1.,y)));}'}),band:new T.MeshStandardMaterial({color:0xe9e4d8,roughness:.7}),wood:new T.MeshStandardMaterial({color:0x7a6650,roughness:.7}),work:new T.MeshBasicMaterial({color:LOOK.accent}),light:new T.MeshBasicMaterial({color:0xdfe7fb,transparent:true,opacity:.42})};
+  const mats={dark:new T.MeshStandardMaterial({color:0x181b22,roughness:.55,metalness:.35}),metal:new T.MeshStandardMaterial({color:0xb9bec8,roughness:.28,metalness:.95}),pad:new T.MeshStandardMaterial({color:0x20242e,roughness:.62}),wall:new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{c:{value:new T.Color(0x6f83b5)}},vertexShader:'varying vec3 q;varying vec3 nn;varying float th;void main(){q=position;nn=normal;th=abs(normal.x)>.5?length(modelMatrix[2].xyz):length(modelMatrix[0].xyz);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 q;varying vec3 nn;varying float th;uniform vec3 c;void main(){float y=q.y+.5;float e=abs(nn.x)>.5?abs(q.z):abs(nn.z)>.5?abs(q.x):0.;float s=1.-smoothstep(.30,.5,e);float thin=th<8.?1.:0.;s=mix(s,1.,thin);float h=(1.-smoothstep(.72,1.,y));float base=1.-smoothstep(0.,.25,y);gl_FragColor=vec4(c*(.34+.5*base+.35*thin),(.30+.14*base+.35*thin)*s*h);}'}),band:new T.MeshStandardMaterial({color:0xe9e4d8,roughness:.7}),wood:new T.MeshStandardMaterial({color:0x7a6650,roughness:.7}),work:new T.MeshBasicMaterial({color:LOOK.accent}),light:new T.MeshBasicMaterial({color:0xdfe7fb,transparent:true,opacity:.26,depthWrite:false})};
   for(const k in mats)if('envMapIntensity'in mats[k])mats[k].envMapIntensity=1;
   const gBox=new T.BoxGeometry(1,1,1),gCyl=new T.CylinderGeometry(1,1,1,28),gSph=new T.SphereGeometry(1,28,20),gCap=new T.SphereGeometry(1,16,12),gEdge=new T.EdgesGeometry(gBox);
   const eq=new T.Group();sc.add(eq);let pool=[],used=0;const Y=new T.Vector3(0,1,0);
@@ -129,8 +129,8 @@ void main(){vec2 q=vW.xz-ctr.xz;float r=length(q);float g=n3(vec3(vW.xz*1.7,0.))
     aim(c,o={}){const D=view.D,R=view.R,f=new T.Vector3(D.x,0,D.z).normalize(),L=(l,x,y,z)=>{l.position.copy(c).addScaledVector(R,x).addScaledVector(f,z);l.position.y=y;l.target.position.set(c.x,85,c.z);l.target.updateMatrixWorld();l.updateMatrixWorld()};
       const k=o.key||[-190,430,250];L(key,...k);key.target.position.set(c.x,70,c.z);L(rimL,-260,190,-260);L(rimR,300,230,-210);L(fill,240,90,300);fU.ctr.value.copy(c);
       const p=new T.Vector3(c.x,95,c.z).project(cam);back.material.uniforms.p.value.set(p.x*.5+.5,p.y*.5+.5)},
-    bad(on){U.uGrey.value=on?.85:0;back.material.uniforms.red.value=on?1:0;rimL.color.set(on?0xff5a5a:0xa9c6ff);fU.tint.value.set(on?0xe69f9f:0xa9b6d6)},
-    glow(list,amt){const key_=(list||[]).join();if(key_!=st._g){st._g=key_;for(const part of['body','trousers','top']){const G=d.geo[part];if(!G)continue;const g=G.attributes.glow,a=g.array;a.fill(0);for(const n of list||[]){const s=/[RL]$/.test(n)?n.slice(-1):'',b=s?n.slice(0,-1):n;if(!M[b])continue;for(const q of s?[s]:['R','L']){const id=part+b+q,mk=masks[id]||(masks[id]=maskOf(G,M[b],q=='R'?1:-1));for(let i=0;i<a.length;i++)if(mk[i]>a[i])a[i]=mk[i]}}g.needsUpdate=true}}U.uGlow.value=amt},
+    bad(on){U.uGrey.value=on?.85:0;back.material.uniforms.red.value=on?.38:0;rimL.color.set(on?0xff5a5a:0xa9c6ff);fU.tint.value.set(on?0xc0aab0:0xa9b6d6)},
+    glow(list,amt){const key_=(list||[]).join();if(key_!=st._g){st._g=key_;for(const part of['body','trousers','top']){const G=d.geo[part];if(!G)continue;const g=G.attributes.glow,a=g.array;a.fill(0);for(const n of list||[]){const s=/[RL]$/.test(n)?n.slice(-1):'',b=s?n.slice(0,-1):n;if(!M[b])continue;for(const q of s?[s]:['R','L']){const id=part+b+q,mk=masks[id]||(masks[id]=maskOf(G,M[b],q=='R'?1:-1,part!='body'));for(let i=0;i<a.length;i++)if(mk[i]>a[i])a[i]=mk[i]}}g.needsUpdate=true}}U.uGlow.value=amt},
     wear(def){for(const m of man.children)if(m.name=='blind')m.visible=!!def.blind;else if(m.name=='shoes')m.visible=!!def.shoes},
     pose(J){body.pose(J);man.updateMatrixWorld()},gear,trail,
     render(){U.uKey.value.copy(key.position).sub(key.target.position).normalize().transformDirection(cam.matrixWorldInverse);

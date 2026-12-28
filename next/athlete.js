@@ -45,7 +45,7 @@ export function makeBody(d){
     for(const[n,pv,w]of chain){const pos=at(prev,pv);set(n,sl(qp,qc,w),pos,pv);prev=n}
     set('neck',sl(qc,qh,.5),at('chest',root.nk),root.nk);set('head',qh,at('neck',root.hd),root.hd);
     /* the belt ends hang straight down, and ride over a lifted thigh */
-    if(knot){const f=V(j.P.f),u=V(j.P.u),r=V(j.P.r),dn=new T.Vector3(0,-1,0);let g=Math.atan2(dn.dot(f),-dn.dot(u)),sd=T.MathUtils.clamp(-Math.asin(T.MathUtils.clamp(dn.dot(r),-1,1)),-.6,.6);if(Math.hypot(dn.dot(f),dn.dot(u))<.35)g=.1;if(g<-1.9)g=2.6;
+    if(knot){const f=V(j.P.f),u=V(j.P.u),r=V(j.P.r),dn=new T.Vector3(0,-1,0);let g=Math.atan2(dn.dot(f),-dn.dot(u)),sd=-Math.asin(T.MathUtils.clamp(dn.dot(r),-1,1));if(Math.hypot(dn.dot(f),dn.dot(u))<.35)g=.1;if(g<-1.9)g=2.6;
       const hi={};for(const s of'RL'){const t=V(j['K'+s]).sub(V(j['H'+s])).normalize();hi[s]=Math.atan2(t.dot(f),-t.dot(u))*(1-Math.min(1,Math.abs(t.dot(r))*.8))}
       g=Math.max(g,Math.min(hi.R,hi.L)*.95+.16);sd+=T.MathUtils.clamp((hi.L-hi.R)*.16,-.24,.24);
       g=T.MathUtils.clamp(g,.04,2.7);const q=new T.Quaternion().setFromAxisAngle(f,-sd).multiply(new T.Quaternion().setFromAxisAngle(r,-g)).multiply(qp);set('tail',q,at('root',knot),knot)}

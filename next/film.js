@@ -1,7 +1,7 @@
 /* film.js: the picture behind every screen. One 3D hall for the whole app, or the drawn figure where a phone can't run it.
    Uses Rig (poses) and M (movements). */
 const Rig=window.Rig,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const FILE='body.bin?v=7229fa91',D2=Math.PI/180;
+const FILE='body.bin?v=1993c92d',D2=Math.PI/180;
 export const film={ready:false,mode:'none',play:!still,speed:1,def:null,t:0,cam0:[0,8],yaw:0,visible:true,onsay:null,onready:null,
   ins:()=>({l:.06,r:.06,t:.16,b:.4})};
 const F=film;let cv,st,reachOf,c,pts=[],W=0,H=0,fade=0,target=1,pend=null,dirty=1,flash=0,trailOK=true,fig2,cur=null,want=null,moveT=1,heroK=0,slowest=0,n=0,sum=0,dprMax=2,dpr=2,skip=0,kb=new Map();
@@ -10,9 +10,10 @@ export async function start(canvas){cv=canvas;
   size();addEventListener('resize',()=>{size();F.reframe()});requestAnimationFrame(loop);
   try{if(/[?&]flat\b/.test(location.search))throw 0;
     const t=document.createElement('canvas');const g=t.getContext('webgl2')||t.getContext('webgl');if(!g)throw Error('no webgl');g.getExtension('WEBGL_lose_context')?.loseContext();
-    const[mod,buf]=await Promise.all([import('./stage.js?v=1228210412'),fetch(FILE).then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()})]);
+    const[mod,buf]=await Promise.all([import('./stage.js?v=1228211055'),fetch(FILE).then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()})]);
     reachOf=mod.reachOf;const big=Math.max(screen.width,screen.height)*(devicePixelRatio||1)>1700;
     st=mod.makeStage(cv,buf,{shadow:big?1536:1024,mirror:512});
+    st.r.debug.onShaderError=(g,p,v,f)=>{F.why='shader '+(g.getShaderInfoLog(f)||g.getShaderInfoLog(v)||'').slice(0,160);setTimeout(()=>flat(true))};
     cv.addEventListener('webglcontextlost',e=>{e.preventDefault();flat(true)});F.mode='3d'}
   catch(e){F.why=String(e&&e.message||e);flat()}
   if(/[?&]why/.test(location.search)){const p=document.createElement('pre');p.style.cssText='position:fixed;z-index:9;top:60px;left:8px;font:12px monospace;direction:ltr';document.body.append(p);const g=st&&st.r.getContext(),x=g&&g.getExtension('WEBGL_debug_renderer_info');setInterval(()=>p.textContent=[F.mode,F.why||'',F.fps||0,dpr,st?.lite||0,x?g.getParameter(x.UNMASKED_RENDERER_WEBGL):'',F.loadMs].join(' | '),500)}
@@ -51,7 +52,7 @@ let last=0;function loop(now){requestAnimationFrame(loop);const raw=(now-last)/1
   if(F.play&&target){let s=F.speed;if(cur.hero){/* he hangs in the air a moment */const q=F.t/c.T;s=q>.37&&q<.62?.42:1}F.t+=dt*s;if(F.t>=c.T)F.t%=c.T;dirty=1}
   if(!dirty)return;dirty=0;draw(dt);
   /* if the phone can't keep up, draw a little coarser */
-  if(st&&raw<.25){sum+=raw;if(++n>=50){const a=sum/n;n=sum=0;F.fps=Math.round(1/a);if(a>1/42&&dpr>1.25){dpr=Math.max(1.25,dpr-.35);size();F.reframe()}else if(a>1/36&&!st.lite){st.lite=1}}}}
+  if(st&&raw<.25){sum+=raw;if(++n>=50){const a=sum/n;n=sum=0;F.fps=Math.round(1/a);if(a>1/42&&dpr>1.25){dpr=Math.max(1.25,dpr-.35);size();F.reframe()}else if(a>1/36&&!st.lite){st.lite=1}else if(a>1/13&&st.lite){if(++slowest>2){F.why='slow';flat(true)}}}}}
 /* turn him with a finger */
 export function drag(el,tap){let x=null,y0,mv;el.addEventListener('pointerdown',e=>{x=e.clientX;y0=F.yaw;mv=0});
   el.addEventListener('pointermove',e=>{if(x==null)return;const d=e.clientX-x;if(!mv&&Math.abs(d)>7){mv=1;try{el.setPointerCapture(e.pointerId)}catch(_){}}if(mv){F.yaw=y0-d*.55;F.reframe()}});
