@@ -1,5 +1,5 @@
 /* app.js: the screens, laid over the film. Reads PLAN (what), M (how it moves), Store (his numbers). */
-import {film,start,drag} from './film.js?v=1228221549';
+import {film,start,drag} from './film.js?v=1228221723';
 const $=(s,r=document)=>r.querySelector(s),app=$('#app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -136,7 +136,7 @@ function mainUi(){const its=items(dayOf(date)),it=its[cur],w=it.rows[sel],r=rowO
  const manual=(t='خلصت من غير تايمر')=>{alt.hidden=false;alt.textContent=t;alt.onclick=()=>{clearTimer();win(it,w)}};
  if(w.f?.[0]=='sec'){plain('ابدأ العدّ');manual('خلصت، سجّل بإيدك');m.onclick=()=>{wake();lead(()=>{const t0=Date.now();let said=0;tick(()=>{const s=(Date.now()-t0)/1000;if(Math.floor(s/5)>said){said=Math.floor(s/5);beep()}const fin=()=>{clearTimer();const v=Math.round((Date.now()-t0)/100)/10;setRow(it,w,{sec:w.max?Math.min(w.max,v):v});win(it,w)};if(w.max&&s>=w.max){bell();return fin()}m.className='go hot';clock(s.toFixed(1),'hot');m.innerHTML='<span>وقّف</span>';m.onclick=fin})})}}
  else if(w.hold){plain(`ابدأ ${w.hold} ثانية`);manual();m.onclick=()=>{wake();lead(()=>countdown(w.hold,'hot','خلصت',()=>win(it,w),()=>win(it,w)))}}
- else if(w.min){plain(`ابدأ ${w.min} دقيقة`);manual();m.onclick=()=>{wake();bell();countdown(w.min*60,'hot','خلصت',()=>win(it,w),()=>win(it,w))}}
+ else if(w.min){plain(`ابدأ ${w.min} ${w.min>10?"دقيقة":"دقايق"}`);manual();m.onclick=()=>{wake();bell();countdown(w.min*60,'hot','خلصت',()=>win(it,w),()=>win(it,w))}}
  else if(w.work){plain(w.work>90?`ابدأ ${w.n} × ${w.work/60} دقايق`:`ابدأ ${w.n} × ${w.work}/${w.off}`);manual();m.onclick=()=>{wake();bell();rounds(it,w,Date.now())}}
  else{plain(it.rows.length>1&&it.move?'خلصت دي':'خلصت');m.onclick=()=>{wake();win(it,w)}}}
 function lead(fn){ // three seconds to get in position
