@@ -1,5 +1,5 @@
 /* app.js: the screens, laid over the film. Reads PLAN (what), M (how it moves), Store (his numbers). */
-import {film,start,drag} from './film.js?v=1228211055';
+import {film,start,drag} from './film.js?v=1228211638';
 const $=(s,r=document)=>r.querySelector(s),app=$('#app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -36,8 +36,8 @@ const go=(s,fn)=>show(()=>{screen=s;bad=false;fn&&fn()}),simple=s=>go(s);
 const tabs=()=>`<nav class="tabs">${[['home','الماتش'],['moves','الحركات'],['nums','أرقامي']].map(([k,t])=>`<button data-tab="${k}" aria-current="${screen==k}">${t}</button>`).join('')}</nav>`;
 /* the film takes the room the words leave */
 let topEl=null;
-function fit(min=.4){const g=$('#grab');if(!g)return;const vh=innerHeight,dock=$('.dock')?.offsetHeight||0,fold=$('#fold')?.offsetHeight||0,sp=Math.max(vh*min,vh-dock-fold);g.style.height=sp+'px';const cv=$('#film'),H=cv?.clientHeight||vh,tp=($('.top')?.getBoundingClientRect().bottom||90)+(screen=='home'?14:10);
- film.ins=()=>screen=='home'?{l:.05,r:.05,t:tp/H,b:1-(sp-10)/H}:{l:.07,r:.07,t:(tp+6)/H,b:1-(sp-22)/H};film.reframe()}
+function fit(min=.37,first=true){const g=$('#grab');if(!g)return;const vh=innerHeight,dock=$('.dock')?.offsetHeight||0,fold=$('#fold')?.offsetHeight||0,sp=Math.max(vh*min,vh-dock-fold);g.style.height=sp+'px';const cv=$('#film'),H=cv?.clientHeight||vh,tp=($('.top')?.getBoundingClientRect().bottom||90)+(screen=='home'?14:10);
+ film.ins=()=>screen=='home'?{l:.05,r:.05,t:tp/H,b:1-(sp-10)/H}:{l:.07,r:.07,t:(tp+6+(document.body.classList.contains('timing')?74:0))/H,b:1-(sp-22)/H};film.reframe(first)}
 addEventListener('resize',()=>fit());
 addEventListener('scroll',()=>{const g=$('#grab');film.visible=!!g&&scrollY<g.offsetHeight;document.body.classList.toggle('down',scrollY>40)},{passive:true});
 const bar=(a,b)=>`<div class="bar"><span class="n" id="ba">${a}</span><i class="dot b"></i><span class="t"><i id="bt" style="width:${b?a/b*100:0}%"></i></span><i class="dot"></i><span class="n he" id="bb">${b-a}</span></div>`;
@@ -83,7 +83,7 @@ function match(){const d=dayOf(date),its=items(d),it=its[cur],[a,b]=score(d),rw=
  <div id="grab" class="grab"></div><div class="over"><div id="fold">${mv?strip(mv):''}
  <section class="sheet"><div class="name">${mv?`<span class="en">${esc(mv.en)}</span><span class="ar">${esc(mv.ar)}</span>`:`<span class="ar big">${esc(nm(it))}</span>`}</div>
   <p class="dose" id="dose"></p>
-  <div class="rows" id="rows"></div><div id="fields"></div><div class="marks" id="marks"></div></section></div></div>
+  <div class="set"><div class="rows" id="rows"></div><div id="fields"></div></div><div class="marks" id="marks"></div></section></div></div>
  ${more(mv,it)}
  <div class="dock"><button class="go" id="main"></button><div class="go2"><button id="prev">اللي قبلها</button><button id="alt" hidden></button><button id="next">التالي</button></div></div>`}
 const doseUi=()=>{const it=items(dayOf(date))[cur],w=it.rows[sel];$('#dose').innerHTML=esc(w.d||it.dose)+(it.film?'<span class="film">صوّر دي وابعتها في الشات</span>':'')};
@@ -110,8 +110,8 @@ function fieldsUi(){const it=items(dayOf(date))[cur],w=it.rows[sel],r=rowOf(it,w
 /* the one big button; the time itself stands big on the film */
 const skipLabel=(c,l)=>c=='ink'?'كمّل':l;
 
-function clearTimer(){if(timer){clearInterval(timer.id);timer=null}const c=$('#clock');if(c)c.textContent='';document.body.classList.remove('timing')}
-const clock=(t,cls='')=>{const c=$('#clock');if(c){if(c.textContent!==t)c.textContent=t;c.className='clock n '+cls;document.body.classList.add('timing')}};
+function clearTimer(){if(timer){clearInterval(timer.id);timer=null}const c=$('#clock');if(c)c.textContent='';document.body.classList.remove('timing');film.settle?.()}
+const clock=(t,cls='')=>{const c=$('#clock');if(c){if(c.textContent!==t)c.textContent=t;c.className='clock n '+cls;if(!document.body.classList.contains('timing')){document.body.classList.add('timing');film.settle?.()}}};
 const mmss=s=>s>=60?`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`:String(Math.ceil(s));
 function tick(fn){clearTimer();timer={id:setInterval(fn,200)};fn()}
 function countdown(sec,cls,label,end,skip){const t0=Date.now();let lastB=0;tick(()=>{const left=sec-(Date.now()-t0)/1000,m=$('#main');if(!m)return clearTimer();if(left<=0){clearTimer();bell();buzz();return end()}const c=Math.ceil(left);if(c<=3&&c!=lastB){lastB=c;beep()}m.className='go '+cls;clock(mmss(left),cls);m.innerHTML=`<span>${skipLabel(cls,label)}</span>`;m.onclick=()=>{clearTimer();skip()}})}
@@ -176,8 +176,8 @@ function line(o){const ds=[...new Set(Object.values(o.s).flatMap(s=>Object.keys(
 /* ---- drawing the screen ---- */
 function render(){const S={home:[home,homeOn],match:[match,matchOn],win:[winS,winOn],moves:[moves,movesOn],nums:[nums,state],door:[door,doorOn]}[screen];film.onsay=null;film.visible=true;const flat=screen=='nums'||screen=='door'||screen=='moves'&&!openMove;document.body.className=flat?'flat':'';if(flat)film.visible=false;app.innerHTML=S[0]();S[1]();
  app.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{openMove=null;simple(b.dataset.tab)})}
-render();start($('#film'));document.fonts?.ready.then(()=>fit(screen=='home'?.5:.4));
+render();start($('#film'));document.fonts?.ready.then(()=>fit(screen=='home'?.5:.37));
 let q=0;Store.on(()=>{clearTimeout(q);q=setTimeout(()=>{if(screen=='match'){if(!document.activeElement?.matches?.('input')){paintScore();rowsUi();if(!timer)mainUi()}}else if(screen=='home'){const d=dayOf(date);if(d&&$('#ba')){const[a]=score(d);if($('#ba').textContent!=a||Store.coach(date)&&!home._c||!!$('#key')==Store.signed()&&Store.site()){home._c=1;const y=scrollY;render();scrollTo(0,y)}}state()}else if(screen=='nums'){const y=scrollY;render();scrollTo(0,y)}},120)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cairo()!=today&&screen=='home')location.reload()});
 if('serviceWorker'in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
-window.Mana={film,render,go:simple,open:(i,s)=>{screen='match';openItem(i);if(s!=null)sel=s;render()},openMove:k=>{screen='moves';openMove=k;render()},set date(d){date=d},get screen(){return screen}};
+window.Mana={film,render,go:simple,open:(i,s)=>{screen='match';bad=false;openItem(i);if(s!=null)sel=s;render()},openMove:k=>{screen='moves';openMove=k;render()},set date(d){date=d},get screen(){return screen}};

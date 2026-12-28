@@ -10,7 +10,7 @@ export async function start(canvas){cv=canvas;
   size();addEventListener('resize',()=>{size();F.reframe()});requestAnimationFrame(loop);
   try{if(/[?&]flat\b/.test(location.search))throw 0;
     const t=document.createElement('canvas');const g=t.getContext('webgl2')||t.getContext('webgl');if(!g)throw Error('no webgl');g.getExtension('WEBGL_lose_context')?.loseContext();
-    const[mod,buf]=await Promise.all([import('./stage.js?v=1228211055'),fetch(FILE).then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()})]);
+    const[mod,buf]=await Promise.all([import('./stage.js?v=1228211638'),fetch(FILE).then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()})]);
     reachOf=mod.reachOf;const big=Math.max(screen.width,screen.height)*(devicePixelRatio||1)>1700;
     st=mod.makeStage(cv,buf,{shadow:big?1536:1024,mirror:512});
     st.r.debug.onShaderError=(g,p,v,f)=>{F.why='shader '+(g.getShaderInfoLog(f)||g.getShaderInfoLog(v)||'').slice(0,160);setTimeout(()=>flat(true))};
@@ -26,9 +26,12 @@ F.show=(key,def,o={})=>{F.key=key;F.def=def;F.o=o;if(!F.ready){pend=[key,def,o];
   if(cur&&fade>.05&&!o.cut){want=()=>set(key,def,o);target=0}else{want=null;set(key,def,o);target=1}};
 function set(key,def,o){const d=o.bad?{...def,...def.bad}:def,same=cur&&cur.key==key&&cur.hero==!!o.hero;cur={key,d,o,hero:!!o.hero,bad:!!o.bad};c=Rig.compile(d);if(!same||!o.keep){F.t=0}F.yaw=same&&o.keep?F.yaw:0;
   if(still){const g=c.seg[Math.min(1,c.seg.length-1)];F.t=g.t0+g.d*.98}
-  if(st){const id=key+(o.bad?'!':'');pts=kb.get(id)||reachOf(c,d);kb.set(id,pts);st.wear(d);st.bad(!!o.bad)}else fig2=null;
+  if(st){const id=key+(o.bad?'!':'');pts=kb.get(id)||reachOf(c,d).map(([p,r])=>[p,r+(d.wide||0)]);kb.set(id,pts);st.wear(d);st.bad(!!o.bad)}else fig2=null;
   F.reframe();dirty=1}
-F.reframe=()=>{if(!cur)return;size();const ins=F.ins(),cm=cur.o.cam||cur.d.cam||[0,8];if(st)st.frame(cm[0]+F.yaw,cm[1],pts,ins,{min:cur.d.focus?150:cur.o.min||400});else{const m=Rig.camera(cm[0]+F.yaw,cm[1]);fig2={m,b:Rig.bounds(c,m,cur.d,{bad:cur.bad}),ins}}dirty=1};
+let insN=null,insT=null;
+F.reframe=(snap=true)=>{if(!cur)return;size();insT=F.ins();if(snap||!insN||still)insN={...insT};const ins=insN,cm=cur.o.cam||cur.d.cam||[0,8];if(st)st.frame(cm[0]+F.yaw,cm[1],pts,ins,{min:cur.d.focus?150:cur.o.min||400});else{const m=Rig.camera(cm[0]+F.yaw,cm[1]);fig2={m,b:Rig.bounds(c,m,cur.d,{bad:cur.bad}),ins}}dirty=1};
+/* the free room changed (the clock came or went): glide there */
+F.settle=()=>{if(cur&&F.ready)insT=F.ins()};
 F.flash=()=>{flash=1;dirty=1};
 F.beats=()=>c?c.seg.length:0;
 /* one still picture of a movement, for the library */
@@ -48,6 +51,7 @@ function draw(dt){const d=cur.d,J=Rig.at(c,F.t);J.time=F.t;
 let last=0;function loop(now){requestAnimationFrame(loop);const raw=(now-last)/1000,dt=Math.min(.05,raw);last=now;if(document.hidden||!F.ready||!cur&&!want)return;
   if(fade!=target){fade=target>fade?Math.min(1,fade+dt/.55):Math.max(0,fade-dt/.16);dirty=1;if(!fade&&want){const w=want;want=null;w();target=1}}
   if(!cur||!F.visible&&fade==target)return;
+  if(insT&&insN&&cur){let far=0;for(const k in insT){const d=insT[k]-insN[k];if(Math.abs(d)>.0015){insN[k]+=d*Math.min(1,dt*7);far=1}}if(far){F.reframe(false)}}
   if(flash>0){flash=Math.max(0,flash-dt/.45);dirty=1}
   if(F.play&&target){let s=F.speed;if(cur.hero){/* he hangs in the air a moment */const q=F.t/c.T;s=q>.37&&q<.62?.42:1}F.t+=dt*s;if(F.t>=c.T)F.t%=c.T;dirty=1}
   if(!dirty)return;dirty=0;draw(dt);
