@@ -1,5 +1,5 @@
 /* store.js: where his numbers live. Always on the phone first; then synced to whichever backend is there.
-   Log shape: logs[date] = {rows:{'<item>:<row>':{d:1,t:ms,kg,reps,sec,cm,lvl}}, note:{v,t}, effort:{v,t}, minutes:{v,t}, end:{v,t}} */
+   Log shape: logs[date] = {rows:{'<item>:<row>':{d:1,t:ms,kg,reps,sec,cm,lvl,bpm}}, note:{v,t}, effort:{v,t}, minutes:{v,t}, end:{v,t}} */
 const Store=(()=>{
 const KEY=/\/next\//.test(location.pathname)?'mana.next':'mana.v1';let mem={logs:{}},coach={},over={},subs=[],be=null,dirty=new Set(),busy=false,tm=0,state='phone';
 try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.logs)mem=x;(JSON.parse(localStorage.getItem(KEY+'.dirty')||'[]')).forEach(d=>dirty.add(d))}catch(e){}

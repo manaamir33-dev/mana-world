@@ -1,5 +1,5 @@
 /* app.js: the screens, laid over the film. Reads PLAN (what), M (how it moves), Store (his numbers). */
-import {film,start,drag} from './film.js?v=1228220753';
+import {film,start,drag} from './film.js?v=1228221511';
 const $=(s,r=document)=>r.querySelector(s),app=$('#app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -27,7 +27,7 @@ const groups=its=>its.reduce((o,i)=>{const n=i.g||i.r.name,l=o[o.length-1];l&&l.
 const rowOf=(it,rw,dt=date)=>Store.log(dt).rows[it.k+':'+rw.k];
 const score=(d,dt=date,p=null)=>{let a=0,b=0;for(const it of items(d))if(p==null||it.p==p)for(const w of it.rows){b++;if(rowOf(it,w,dt)?.d)a++}return[a,b]};
 const nm=it=>it.title||M[it.move]?.en||'';
-const unit={kg:'كجم',reps:'عدّة',sec:'ثانية',cm:'سم',lvl:'مستوى'};
+const unit={kg:'كجم',reps:'عدّة',sec:'ثانية',cm:'سم',lvl:'مستوى',bpm:'نبضة'};
 const setRow=(it,rw,o)=>Store.put(date,l=>{const k=it.k+':'+rw.k;l.rows[k]={...(l.rows[k]||{}),...o,t:Date.now()}});
 const setVal=(k,v)=>Store.put(date,l=>{l[k]={v,t:Date.now()}});
 
@@ -148,7 +148,7 @@ function win(it,w){document.activeElement?.blur?.();setRow(it,w,{d:1});thud();bu
  if(its.every(x=>x.rows.every(y=>rowOf(x,y)?.d)))setVal('end',Date.now());
  if(its.every(x=>x.p!=part||x.rows.every(y=>rowOf(x,y)?.d))){return setTimeout(()=>go('win'),500)}
  if(!left){mainUi();return}
- const rest=it.rest??60;if(!rest)return setTimeout(()=>jump(it),450);
+ const rest=w.rest??it.rest??60;if(!rest)return setTimeout(()=>jump(it),450);
  countdown(rest,'ink','راحة',()=>jump(it),()=>jump(it));$('#alt').hidden=false;$('#alt').textContent='راحة';$('#alt').onclick=null}
 function jump(it){clearTimer();const was=it.rows[sel].move;const i=it.rows.findIndex((x,ix)=>ix>sel&&!rowOf(it,x)?.d),j=i>=0?i:it.rows.findIndex(x=>!rowOf(it,x)?.d);if(j<0)return mainUi();sel=j;if(it.rows[sel].move!=was)show();else{doseUi();rowsUi();fieldsUi();mainUi()}}
 
@@ -182,7 +182,7 @@ function movesOn(){if(openMove){stageOn(M[openMove],openMove);$('#back').onclick
 /* ---- his numbers ---- */
 function series(){const out={};const names={};for(const d of allDays())for(const it of items(dayOf(d)))names[it.k]=names[it.k]||nm(it);
  for(const[dt,l]of Object.entries(Store.logs()))for(const[k,r]of Object.entries(l.rows||{})){if(!r.d&&!Object.keys(r).some(x=>unit[x]))continue;const i=k.lastIndexOf(':'),it=k.slice(0,i),rk=k.slice(i+1),sd=/^R/.test(rk)?'R':/^L/.test(rk)?'L':'x';if(/^(w|b[RL])/.test(rk))continue;/* warm-ups, and a leg pulled by a belt */
-  const f=r.kg!=null&&r.kg!==''?'kg':['reps','sec','cm','lvl'].find(z=>r[z]!=null&&r[z]!=='');if(!f)continue;const o=out[it]=out[it]||{n:names[it]||it,f,s:{}},s=o.s[sd]=o.s[sd]||{};const v=+r[f];if(s[dt]==null||v>s[dt].v)s[dt]={v,reps:r.reps}}
+  const f=r.kg!=null&&r.kg!==''?'kg':['reps','sec','cm','bpm','lvl'].find(z=>r[z]!=null&&r[z]!=='');if(!f)continue;const o=out[it]=out[it]||{n:names[it]||it,f,s:{}},s=o.s[sd]=o.s[sd]||{};const v=+r[f],low=f=='bpm'||it=='t.fallout';/* lower is better */if(s[dt]==null||(low?v<s[dt].v:v>s[dt].v))s[dt]={v,reps:r.reps}}
  return out}
 function nums(){const S=series(),ks=Object.keys(S);const lab={R:'يمين',L:'شمال',x:'أحسن رقم'};
  return `<header class="top solid"><span class="brand">أرقامي</span></header><section class="page list">${ks.length?`<p class="soft">بتتقارن بنفسك بس. أحسن محاولة في اليوم.</p>`+ks.map(k=>{const o=S[k],tg=PLAN.targets[k],nx=tg&&tg.s.find(x=>x[0]>=today);return `<div class="pr"><bdi class="en">${esc(o.n)}</bdi><div class="v">${['R','L','x'].filter(s=>o.s[s]).map(s=>{const ds=Object.keys(o.s[s]).sort(),z=o.s[s][ds[ds.length-1]];return `<div><span class="n">${esc(z.v)}</span><small>${lab[s]}، ${unit[o.f]}${o.f=='kg'&&z.reps?' × '+esc(z.reps):''}</small></div>`}).join('')}</div>${line(o)}${nx?`<small>هدف ${dm(nx[0])}: ${nx[1]} ${tg.u}${tg.side?' يمين':''}</small>`:''}</div>`}).join(''):`<h1>لسه فاضية</h1><p class="meta">أول رقم هيتسجّل هنا بعد ${esc(dayOf(date)?.name||'أول تمرينة')}.</p>`}
