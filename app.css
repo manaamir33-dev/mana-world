@@ -141,3 +141,7 @@ canvas{display:block;width:100%;height:100%;touch-action:pan-y}
 #wipe.in{visibility:visible}#wipe.in i{transform:none}#wipe.out{visibility:visible}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 @media(min-width:561px){#app{box-shadow:0 0 0 1px var(--line)}}
+
+.key{display:block;width:100%;min-height:52px;margin-bottom:18px;border:2px solid var(--ink);border-radius:12px;font-weight:800;text-align:center;padding:8px 12px}
+.lnk{min-height:44px;padding:0 6px;font-weight:800;text-decoration:underline;color:var(--ink)}
+.win .back{color:#fff}.win .go{margin-top:18px}

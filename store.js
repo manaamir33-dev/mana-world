@@ -19,9 +19,19 @@ async function artifact(){ // private artifact: its own database
   db.collection('coach').onSnapshot(s=>{coach={};s.docs.forEach(d=>coach[d.id]=d.data());say()},()=>{});
   db.collection('days').onSnapshot(s=>{over={};s.docs.forEach(d=>over[d.id]=d.data());say()},()=>{});
   return{save:async(d,l)=>{await db.doc('logs/'+d).set(l)}}}
+/* the website: a small database behind his own code. The key below is the public one: without his code it opens nothing. */
+const URL_='https://ecskijiruwesuwveheil.supabase.co/rest/v1/rpc/',PUB='sb_publishable_Uqx0HiIy5SNBFIZgW5n5ag_IOrvqiGP';let token=null,site=false;
+try{token=localStorage.getItem(KEY+'.token')}catch(e){}
+async function rpc(fn,body){const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);try{const r=await fetch(URL_+fn,{method:'POST',headers:{apikey:PUB,'Content-Type':'application/json'},body:JSON.stringify(body),signal:c.signal});if(!r.ok)throw Error('http '+r.status);const x=await r.text();return x?JSON.parse(x):null}finally{clearTimeout(t)}}
+const signOut=()=>{const t=token;token=null;try{localStorage.removeItem(KEY+'.token')}catch(e){}be=null;state='phone';say();return t};
+async function pull(){if(!token)return false;const x=await rpc('mana_load',{token});if(!x){signOut();return false}coach=x.coach||{};over=x.days||{};for(const d in x.logs)take(d,x.logs[d]);state='synced';say();return true}
+const siteBackend={save:async(d,l)=>{if(!token)throw Error('out');const got=await rpc('mana_save',{token,day:d,log:l});if(!got){signOut();throw Error('out')}return got}};
+async function enter(code){const t=await rpc('mana_enter',{code});if(!t||t=='wait')return t||'no';token=t;try{localStorage.setItem(KEY+'.token',t)}catch(e){}Object.keys(mem.logs).forEach(d=>dirty.add(d));connect(siteBackend);await pull();return 'ok'}
+async function leave(){const t=signOut();if(t)try{await rpc('mana_leave',{token:t})}catch(e){}}
+function website(){site=true;say();if(!token)return;connect(siteBackend);state='phone';pull().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull().catch(()=>{})})}
 function connect(b){be=b;if(b){state='synced';flush()}say()}
-artifact().then(b=>b&&connect(b));
+if(/github\.io$|^x\.site$/.test(location.hostname))website();else artifact().then(b=>b&&connect(b));
 addEventListener('online',()=>flush());
-return{on:f=>subs.push(f),log:d=>mem.logs[d]||{rows:{}},logs:()=>mem.logs,put,take,connect,merge,coach:d=>coach[d],day:d=>over[d],setExtra(c,o){coach=c||coach;over=o||over;say()},state:()=>state,pending:()=>dirty.size,
+return{on:f=>subs.push(f),log:d=>mem.logs[d]||{rows:{}},logs:()=>mem.logs,put,take,connect,merge,coach:d=>coach[d],day:d=>over[d],setExtra(c,o){coach=c||coach;over=o||over;say()},state:()=>state,enter,leave,site:()=>site,signed:()=>!!token,pending:()=>dirty.size,
  last(item,row,f,before){const ds=Object.keys(mem.logs).filter(d=>d<before).sort().reverse();for(const d of ds){const r=mem.logs[d].rows?.[item+':'+row];if(r&&r.d&&r[f]!=null&&r[f]!=='')return{v:r[f],date:d}}return null}}
 })();
