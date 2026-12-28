@@ -1,5 +1,5 @@
 /* app.js: the screens, laid over the film. Reads PLAN (what), M (how it moves), Store (his numbers). */
-import {film,start,drag} from './film.js?v=1228211638';
+import {film,start,drag} from './film.js?v=1228211824';
 const $=(s,r=document)=>r.querySelector(s),app=$('#app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -97,7 +97,7 @@ function matchOn(){const its=items(dayOf(date)),it=its[cur],rw=it.rows[sel],k=rw
  doseUi();rowsUi();fieldsUi();mainUi();stageOn(M[k],k);fit()}
 const step=i=>show(()=>{bad=false;openItem(i)});
 function next(){const its=items(dayOf(date));if(cur<its.length-1)step(cur+1);else go('win')}
-function rowsUi(){const it=items(dayOf(date))[cur];$('#rows').innerHTML=it.rows.length<2?'':it.rows.map((w,i)=>{const r=rowOf(it,w),v=r&&(w.f||[]).map(f=>r[f]).filter(x=>x!=null&&x!=='').join('×')||r?.mark;return `<button data-r="${i}" class="${i==sel?'on':''} ${r?.d?'done':''}">${esc(w.l)}${v?`<span class="n">${esc(v)}</span>`:''}</button>`}).join('');
+function rowsUi(){const it=items(dayOf(date))[cur];$('#rows').className='rows'+(it.rows.length>4?' six':'');$('#rows').innerHTML=it.rows.length<2?'':it.rows.map((w,i)=>{const r=rowOf(it,w),v=r&&(w.f||[]).map(f=>r[f]).filter(x=>x!=null&&x!=='').join('×')||r?.mark;return `<button data-r="${i}" class="${i==sel?'on':''} ${r?.d?'done':''}">${esc(w.l)}${v?`<span class="n">${esc(v)}</span>`:''}</button>`}).join('');
  $('#rows').querySelectorAll('button').forEach(b=>b.onclick=()=>pick(it,+b.dataset.r))}
 function pick(it,i){clearTimer();const was=it.rows[sel].move;sel=i;if(it.rows[sel].move!=was)show();else{doseUi();rowsUi();fieldsUi();mainUi()}}
 function fieldsUi(){const it=items(dayOf(date))[cur],w=it.rows[sel],r=rowOf(it,w)||{},box=$('#fields');$('#marks').innerHTML='';if(!w.f){box.innerHTML='';return}

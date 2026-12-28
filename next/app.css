@@ -78,6 +78,7 @@ h1{font-size:46px;line-height:1.25;font-weight:700;text-wrap:balance}h1.huge{fon
 .rows button{min-width:62px;height:48px;border-radius:15px;padding:0 15px;background:var(--glass);font-size:16px;text-align:center;color:var(--mut);font-weight:500;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .3s,transform .15s var(--ease)}
 .rows button.on{color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
 .rows button.done{color:var(--ink);background:rgba(77,125,255,.34)}
+.rows.six{display:grid;grid-template-columns:repeat(3,1fr);width:100%}.set:has(.six)>.rows{width:100%}.rows.six button{height:44px;padding:0 6px}
 .rows .n{font-size:21px;direction:ltr}
 .line{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
 .fld{height:52px;min-width:124px;border-radius:15px;background:var(--glass);display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--mut);padding:0 14px;cursor:text}

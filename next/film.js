@@ -1,16 +1,19 @@
 /* film.js: the picture behind every screen. One 3D hall for the whole app, or the drawn figure where a phone can't run it.
    Uses Rig (poses) and M (movements). */
 const Rig=window.Rig,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const FILE='body.bin?v=1993c92d',D2=Math.PI/180;
+const FILE='body.bin?v=1993c92d',ZIP='body.gz?v=1993c92d',D2=Math.PI/180;
 export const film={ready:false,mode:'none',play:!still,speed:1,def:null,t:0,cam0:[0,8],yaw:0,visible:true,onsay:null,onready:null,
   ins:()=>({l:.06,r:.06,t:.16,b:.4})};
 const F=film;let cv,st,reachOf,c,pts=[],W=0,H=0,fade=0,target=1,pend=null,dirty=1,flash=0,trailOK=true,fig2,cur=null,want=null,moveT=1,heroK=0,slowest=0,n=0,sum=0,dprMax=2,dpr=2,skip=0,kb=new Map();
+/* the body: the packed copy where the phone can open it (half the size), the plain one elsewhere */
+async function load(){if(window.DecompressionStream)try{const r=await fetch(ZIP);if(r.ok){const b=await r.arrayBuffer(),z=new Uint8Array(b,0,2);/* some servers unpack it on the way */if(z[0]!=0x1f||z[1]!=0x8b)return b;return await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()}}catch(e){}
+  const r=await fetch(FILE);if(!r.ok)throw Error(r.status);return r.arrayBuffer()}
 /* start: fetch the body, build the hall. If anything fails, the drawn figure takes over */
 export async function start(canvas){cv=canvas;
   size();addEventListener('resize',()=>{size();F.reframe()});requestAnimationFrame(loop);
   try{if(/[?&]flat\b/.test(location.search))throw 0;
     const t=document.createElement('canvas');const g=t.getContext('webgl2')||t.getContext('webgl');if(!g)throw Error('no webgl');g.getExtension('WEBGL_lose_context')?.loseContext();
-    const[mod,buf]=await Promise.all([import('./stage.js?v=1228211638'),fetch(FILE).then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()})]);
+    const[mod,buf]=await Promise.all([import('./stage.js?v=1228211824'),load()]);
     reachOf=mod.reachOf;const big=Math.max(screen.width,screen.height)*(devicePixelRatio||1)>1700;
     st=mod.makeStage(cv,buf,{shadow:big?1536:1024,mirror:512});
     st.r.debug.onShaderError=(g,p,v,f)=>{F.why='shader '+(g.getShaderInfoLog(f)||g.getShaderInfoLog(v)||'').slice(0,160);setTimeout(()=>flat(true))};
