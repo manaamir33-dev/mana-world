@@ -13,7 +13,7 @@ export async function start(canvas){cv=canvas;
   size();addEventListener('resize',()=>{size();F.reframe()});requestAnimationFrame(loop);
   try{if(/[?&]flat\b/.test(location.search))throw 0;
     const t=document.createElement('canvas');const g=t.getContext('webgl2')||t.getContext('webgl');if(!g)throw Error('no webgl');g.getExtension('WEBGL_lose_context')?.loseContext();
-    const[mod,buf]=await Promise.all([import('./stage.js?v=1228221511'),load()]);
+    const[mod,buf]=await Promise.all([import('./stage.js?v=1228221549'),load()]);
     reachOf=mod.reachOf;const big=Math.max(screen.width,screen.height)*(devicePixelRatio||1)>1700;
     st=mod.makeStage(cv,buf,{shadow:big?1536:1024,mirror:512});
     st.r.debug.onShaderError=(g,p,v,f)=>{F.why='shader '+(g.getShaderInfoLog(f)||g.getShaderInfoLog(v)||'').slice(0,160);setTimeout(()=>flat(true))};
