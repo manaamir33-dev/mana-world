@@ -1,5 +1,5 @@
 /* sw.js: the gym has bad signal. Fresh from the net when it answers, from the phone when it doesn't. */
-const C='mana-1228213828',BIG=/body\.(bin|gz)|three\.js|fonts\//;
+const C='mana-1228214604',BIG=/body\.(bin|gz)|three\.js|fonts\//;
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('mana-')&&x!=C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!='GET'||u.origin!=location.origin||/\/ranosha\//.test(u.pathname))return;
