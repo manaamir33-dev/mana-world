@@ -1,5 +1,5 @@
 /* app.js: the screens, laid over the film. Reads PLAN (what), M (how it moves), Store (his numbers). */
-import {film,start,drag} from './film.js?v=1228215359';
+import {film,start,drag} from './film.js?v=1228220753';
 const $=(s,r=document)=>r.querySelector(s),app=$('#app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -115,7 +115,7 @@ function rowsUi(){const it=items(dayOf(date))[cur];$('#rows').className='rows'+(
 function pick(it,i){clearTimer();const was=it.rows[sel].move;sel=i;if(it.rows[sel].move!=was)show();else{doseUi();rowsUi();fieldsUi();mainUi()}}
 function fieldsUi(){const it=items(dayOf(date))[cur],w=it.rows[sel],r=rowOf(it,w)||{},box=$('#fields');$('#marks').innerHTML='';if(!w.f){box.innerHTML='';return}
  box.innerHTML=`<div class="line">${w.f.map(f=>{const la=[it.k,'t.'+it.k].flatMap(k=>[w.k,'s2','s1']/* a lift also looks at its own test */.map(z=>Store.last(k,z,f,date))).find(Boolean);return `<label class="fld" for="in-${f}"><input class="n" id="in-${f}" data-f="${f}" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="0"><span>${unit[f]}</span></label>${la?`<button type="button" class="last" data-l="${f}">آخر مرة <bdi class="n">${esc(la.v)}</bdi></button>`:''}`}).join('')}</div>`;
- if(w.f[0]=='cm'){const mk=['الركبة','السرّة','الصدر'];$('#marks').innerHTML='<span>أو وصلت لـ</span>'+mk.map(x=>`<button aria-pressed="${r.mark==x}">${x}</button>`).join('');$('#marks').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{setRow(it,w,{mark:rowOf(it,w)?.mark==mk[i]?'':mk[i]});fieldsUi();rowsUi()})}
+ if(w.f[0]=='cm'&&!it.nomark){const mk=['الركبة','السرّة','الصدر'];$('#marks').innerHTML='<span>أو وصلت لـ</span>'+mk.map(x=>`<button aria-pressed="${r.mark==x}">${x}</button>`).join('');$('#marks').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{setRow(it,w,{mark:rowOf(it,w)?.mark==mk[i]?'':mk[i]});fieldsUi();rowsUi()})}
  box.querySelectorAll('input').forEach(i=>{i.value=r[i.dataset.f]??'';let tm;i.oninput=()=>{i.value=i.value.replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[٫,،]/g,'.').replace(/[^\d.]/g,'').slice(0,6);clearTimeout(tm);tm=setTimeout(()=>save(i),400)};i.onchange=()=>{clearTimeout(tm);save(i)};i.onkeydown=e=>{if(e.key=='Enter')i.blur()}});
  const save=i=>{const v=i.value===''?'':+i.value;if(v===(rowOf(it,w)||{})[i.dataset.f]||(v===''&&!rowOf(it,w)))return;if(Number.isNaN(v))return;setRow(it,w,{[i.dataset.f]:v});rowsUi()};
  box.querySelectorAll('.last').forEach(b=>b.onclick=()=>{const i=$('#in-'+b.dataset.l);i.value=Store.last(it.k,w.k,b.dataset.l,date).v;save(i)})}
@@ -181,7 +181,7 @@ function movesOn(){if(openMove){stageOn(M[openMove],openMove);$('#back').onclick
 
 /* ---- his numbers ---- */
 function series(){const out={};const names={};for(const d of allDays())for(const it of items(dayOf(d)))names[it.k]=names[it.k]||nm(it);
- for(const[dt,l]of Object.entries(Store.logs()))for(const[k,r]of Object.entries(l.rows||{})){if(!r.d&&!Object.keys(r).some(x=>unit[x]))continue;const i=k.lastIndexOf(':'),it=k.slice(0,i),rk=k.slice(i+1),sd=/^R/.test(rk)?'R':/^L/.test(rk)?'L':'x';if(/^w/.test(rk))continue;
+ for(const[dt,l]of Object.entries(Store.logs()))for(const[k,r]of Object.entries(l.rows||{})){if(!r.d&&!Object.keys(r).some(x=>unit[x]))continue;const i=k.lastIndexOf(':'),it=k.slice(0,i),rk=k.slice(i+1),sd=/^R/.test(rk)?'R':/^L/.test(rk)?'L':'x';if(/^(w|b[RL])/.test(rk))continue;/* warm-ups, and a leg pulled by a belt */
   const f=r.kg!=null&&r.kg!==''?'kg':['reps','sec','cm','lvl'].find(z=>r[z]!=null&&r[z]!=='');if(!f)continue;const o=out[it]=out[it]||{n:names[it]||it,f,s:{}},s=o.s[sd]=o.s[sd]||{};const v=+r[f];if(s[dt]==null||v>s[dt].v)s[dt]={v,reps:r.reps}}
  return out}
 function nums(){const S=series(),ks=Object.keys(S);const lab={R:'يمين',L:'شمال',x:'أحسن رقم'};
