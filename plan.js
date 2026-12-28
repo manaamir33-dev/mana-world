@@ -2,6 +2,7 @@
 const PLAN=(()=>{
 const R='يمين',L='شمال';
 const both=(o={})=>[{k:'R',l:R,...o},{k:'L',l:L,...o}];
+const stand=(o={})=>[{k:'R',l:'واقف يمين',...o},{k:'L',l:'واقف شمال',...o}];
 const tries=(r,l,o={})=>[...Array.from({length:r},(_,i)=>({k:'R'+(i+1),l:`${R} ${i+1}`,...o})),...Array.from({length:l},(_,i)=>({k:'L'+(i+1),l:`${L} ${i+1}`,...o}))];
 const sets=(n,o={})=>Array.from({length:n},(_,i)=>({k:'s'+(i+1),l:'ست '+(i+1),...o}));
 const sidesets=(n,o={},nl=n)=>{const a=[];for(let i=0;i<Math.max(n,nl);i++){if(i<n)a.push({k:'R'+(i+1),l:`${R} ${i+1}`,...o});if(i<nl)a.push({k:'L'+(i+1),l:`${L} ${i+1}`,...o})}return a};
@@ -28,7 +29,7 @@ days['2026-12-29']={name:'يوم الأرقام',min:150,effort:'اختبارا�
   {k:'t.side',move:'liftSide',dose:'أعلى ارتفاع نضيف، ثبّت ثانيتين، وعلّم على الحيطة عند الكعب',rows:both({f:['cm']}),rest:30,why:'نفس الفكرة من الجنب، دي بتاعة ركلة اللفّ.'},
   {k:'t.kick',move:'slowKick',dose:'أعلى ارتفاع نضيف، ثبّت ثانيتين. صوّرها من الجنب',rows:both({f:['cm']}),rest:40,film:1,why:'علامة النهارده هي اللي هنطلع منها كل أسبوع.'},
   ]),...G('الثبات والسرعة',[
-  {k:'t.push',move:'pushHold',dose:'ثبات في التنية لحد ما الشكل يتكسر، وتقف عند 45 ثانية',rows:both(sec(45)),rest:60,why:'ده الشكل اللي كان بيضيع منك على البساط.'},
+  {k:'t.push',move:'pushHold',dose:'ثبات في التنية لحد ما الشكل يتكسر، وتقف عند 45 ثانية',rows:stand(sec(45)),rest:60,why:'ده الشكل اللي كان بيضيع منك على البساط.'},
   {k:'t.splank',move:'sidePlank',dose:'ثبات كل ناحية، وتقف عند 90 ثانية',rows:both(sec(90)),rest:60,why:'الجذع اللي ما بيتطبّقش لما حد يزقّك.'},
   {k:'t.drive',move:'kneeDrive',dose:'5 محاولات بأقصى سرعة كل رجل، متصوّرين',rows:both({}),rest:45,film:1,why:'دي سرعة بداية أي ركلة.'},
   ]),...G('الأوزان',[
@@ -123,7 +124,7 @@ days['2027-01-01']={name:'تيست الجمعة',min:15,effort:'اختبار، �
   {k:'warm',move:'bike',dose:'من 3 لـ 5 دقايق حركة سهلة',rows:time(4)},
   {k:'t.balance',move:'balance',dose:'3 محاولات كل رجل. هدف اليمين: 10 ثواني أحسن محاولة',rows:tries(3,3,sec()),rest:20},
   {k:'t.heel',move:'heelRaise',dose:'عدّ النضيف. الهدف 15 كل رجل',rows:both({f:['reps']}),rest:45,why:'الـ 15 بتفتح لك البوش من غير حيطة.'},
-  {k:'t.push',move:'pushHold',dose:'ثبات كل ناحية. الهدف 15 ثانية',rows:both(sec(45)),rest:45}]}]};
+  {k:'t.push',move:'pushHold',dose:'ثبات كل ناحية. الهدف 15 ثانية',rows:stand(sec(45)),rest:45}]}]};
 
 /* أهداف تيست الجمعة: خط الهدف في شاشة أرقامي */
 const targets={'t.balance':{f:'sec',side:'R',l:'توازن، عين مقفولة، يمين',u:'ث',s:[['2027-01-01',10],['2027-01-08',12],['2027-01-15',14],['2027-01-22',16],['2027-01-29',18],['2027-02-05',20]]},
