@@ -1,5 +1,5 @@
 /* app.js: the screens, laid over the film. Reads PLAN (what), M (how it moves), Store (his numbers). */
-import {film,start,drag} from './film.js?v=1228214604';
+import {film,start,drag} from './film.js?v=1228215150';
 const $=(s,r=document)=>r.querySelector(s),app=$('#app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -72,7 +72,7 @@ function homeOn(){const d=dayOf(date);film.show('hero',M.hero,{hero:1,cam:[150,3
  if($('#key'))$('#key').onclick=()=>go('door');
  app.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{const p=+b.dataset.start;wake();const i=items(d).findIndex(it=>it.p==p&&it.rows.some(w=>!rowOf(it,w)?.d));if(i<0)return go('win',()=>{part=p});bell();go('match',()=>openItem(i))});
  app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{wake();go('match',()=>openItem(+b.dataset.i))});
- app.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>show(()=>{date=b.dataset.day}));state();fit(.34);drag($('#grab'))}
+ app.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>show(()=>{date=b.dataset.day}));{const s=$('.days'),c=s?.querySelector('[aria-current=true]');if(c)s.scrollLeft+=c.getBoundingClientRect().left+c.offsetWidth/2-s.getBoundingClientRect().left-s.clientWidth/2}state();fit(.34);drag($('#grab'))}
 function state(){const s=$('#state');if(!s)return;const out=Store.site()&&!Store.signed();s.innerHTML=(Store.state()=='synced'?'أرقامك محفوظة على حسابك.':Store.site()&&Store.signed()?'أرقامك على الموبايل، وهتتحفظ على حسابك أول ما النت يرجع.':'أرقامك محفوظة على الموبايل ده بس.')+(Store.site()?` <button class="lnk" id="acc">${out?'ادخل بالكود':'اخرج من الموبايل ده'}</button>`:'');
  if($('#acc'))$('#acc').onclick=()=>out?go('door'):Store.leave().then(render)}
 
@@ -137,11 +137,11 @@ function mainUi(){const its=items(dayOf(date)),it=its[cur],w=it.rows[sel],r=rowO
  if(w.f?.[0]=='sec'){plain('ابدأ العدّ');manual('خلصت، سجّل بإيدك');m.onclick=()=>{wake();lead(()=>{const t0=Date.now();let said=0;tick(()=>{const s=(Date.now()-t0)/1000;if(Math.floor(s/5)>said){said=Math.floor(s/5);beep()}const fin=()=>{clearTimer();const v=Math.round((Date.now()-t0)/100)/10;setRow(it,w,{sec:w.max?Math.min(w.max,v):v});win(it,w)};if(w.max&&s>=w.max){bell();return fin()}m.className='go hot';clock(s.toFixed(1),'hot');m.innerHTML='<span>وقّف</span>';m.onclick=fin})})}}
  else if(w.hold){plain(`ابدأ ${w.hold} ثانية`);manual();m.onclick=()=>{wake();lead(()=>countdown(w.hold,'hot','خلصت',()=>win(it,w),()=>win(it,w)))}}
  else if(w.min){plain(`ابدأ ${w.min} دقيقة`);manual();m.onclick=()=>{wake();bell();countdown(w.min*60,'hot','خلصت',()=>win(it,w),()=>win(it,w))}}
- else if(w.work){plain(`ابدأ ${w.n} × ${w.work}/${w.off}`);manual();m.onclick=()=>{wake();bell();rounds(it,w,Date.now())}}
+ else if(w.work){plain(w.work>90?`ابدأ ${w.n} × ${w.work/60} دقايق`:`ابدأ ${w.n} × ${w.work}/${w.off}`);manual();m.onclick=()=>{wake();bell();rounds(it,w,Date.now())}}
  else{plain(it.rows.length>1&&it.move?'خلصت دي':'خلصت');m.onclick=()=>{wake();win(it,w)}}}
 function lead(fn){ // three seconds to get in position
  const t0=Date.now();let b=0;tick(()=>{const l=3-(Date.now()-t0)/1000,m=$('#main');if(l<=0){clearTimer();bell();return fn()}const c=Math.ceil(l);if(c!=b){b=c;beep()}m.className='go ink';clock(String(c));m.innerHTML='<span>استعد</span>';m.onclick=()=>{clearTimer();mainUi()}})}
-function rounds(it,w,t0){const cyc=w.work+w.off;let ph='';tick(()=>{const s=(Date.now()-t0)/1000,n=Math.floor(s/cyc),on=s%cyc<w.work,m=$('#main');if(n>=w.n||(n==w.n-1&&!on)){clearTimer();bell();return win(it,w)}const p=n+(on?'w':'r');if(p!=ph){if(ph){bell();buzz()}ph=p}const left=on?w.work-s%cyc:cyc-s%cyc;m.className='go '+(on?'hot':'ink');clock(String(Math.ceil(left)),on?'hot':'ink');m.innerHTML=`<span>${on?'شغل':'راحة'} ${n+1} من ${w.n}</span>`;m.onclick=()=>{clearTimer();mainUi()}})}
+function rounds(it,w,t0){const cyc=w.work+w.off;let ph='';tick(()=>{const s=(Date.now()-t0)/1000,n=Math.floor(s/cyc),on=s%cyc<w.work,m=$('#main');if(n>=w.n||(n==w.n-1&&!on)){clearTimer();bell();return win(it,w)}const p=n+(on?'w':'r');if(p!=ph){if(ph){bell();buzz()}ph=p}const left=on?w.work-s%cyc:cyc-s%cyc;m.className='go '+(on?'hot':'ink');clock(w.work>90?mmss(Math.ceil(left)):String(Math.ceil(left)),on?'hot':'ink');m.innerHTML=`<span>${on?'شغل':'راحة'} ${n+1} من ${w.n}</span>`;m.onclick=()=>{clearTimer();mainUi()}})}
 function paintScore(){const[a,b]=score(dayOf(date),date,part);if($('#sc')){$('#sc').textContent=a;$('#sh').textContent=b-a}}
 function win(it,w){document.activeElement?.blur?.();setRow(it,w,{d:1});thud();buzz();paintScore();film.flash();const bd=$('#board');bd.classList.remove('hit');void bd.offsetWidth;bd.classList.add('hit');rowsUi();fieldsUi();
  const its=items(dayOf(date)),left=it.rows.some(x=>!rowOf(it,x)?.d);
