@@ -3,27 +3,31 @@
 <head>
 <meta charset="utf-8">
 <title>مانا العالمي</title>
-<meta name="claude:search" content="Taekwondo training app in Egyptian Arabic. Opens on today's workout as a match with a blue and red scoreboard, shows an animated figure for every exercise, ticks sets, runs rest timers and saves the numbers. Also a movement library and progress lines. Other names: workout tracker, camp app.">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1b3fd1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07090f">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="مانا العالمي">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800;900&family=Big+Shoulders:wght@900&display=swap">
-<link rel="stylesheet" href="app.css">
+<link rel="preload" href="fonts/plex-ar-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plex-ar-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="film.js?v=1228212056">
+<link rel="modulepreload" href="stage.js?v=1228212056">
+<link rel="modulepreload" href="three.js">
+<link rel="stylesheet" href="app.css?v=1228212056">
 </head>
 <body>
-<main id="app"><h1 class="boot">مانا العالمي</h1></main>
-<div id="wipe" aria-hidden="true"><i></i><i></i></div>
+<canvas id="film" aria-hidden="true"></canvas>
+<main id="app"></main>
 <label id="hap" aria-hidden="true"><input type="checkbox" switch tabindex="-1"></label>
-<script src="rig.js"></script>
-<script src="moves.js"></script>
-<script src="plan.js"></script>
-<script src="store.js"></script>
-<script src="app.js"></script>
+<script src="rig.js?v=1228212056"></script>
+<script src="moves.js?v=1228212056"></script>
+<script src="plan.js?v=1228212056"></script>
+<script src="store.js?v=1228212056"></script>
+<script>window.Rig=Rig</script>
+<script type="module" src="app.js?v=1228212056"></script>
 </body>
 </html>

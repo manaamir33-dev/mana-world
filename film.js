@@ -13,7 +13,7 @@ export async function start(canvas){cv=canvas;
   size();addEventListener('resize',()=>{size();F.reframe()});requestAnimationFrame(loop);
   try{if(/[?&]flat\b/.test(location.search))throw 0;
     const t=document.createElement('canvas');const g=t.getContext('webgl2')||t.getContext('webgl');if(!g)throw Error('no webgl');g.getExtension('WEBGL_lose_context')?.loseContext();
-    const[mod,buf]=await Promise.all([import('./stage.js?v=1228211824'),load()]);
+    const[mod,buf]=await Promise.all([import('./stage.js?v=1228212056'),load()]);
     reachOf=mod.reachOf;const big=Math.max(screen.width,screen.height)*(devicePixelRatio||1)>1700;
     st=mod.makeStage(cv,buf,{shadow:big?1536:1024,mirror:512});
     st.r.debug.onShaderError=(g,p,v,f)=>{F.why='shader '+(g.getShaderInfoLog(f)||g.getShaderInfoLog(v)||'').slice(0,160);setTimeout(()=>flat(true))};
@@ -58,8 +58,8 @@ let last=0;function loop(now){requestAnimationFrame(loop);const raw=(now-last)/1
   if(flash>0){flash=Math.max(0,flash-dt/.45);dirty=1}
   if(F.play&&target){let s=F.speed;if(cur.hero){/* he hangs in the air a moment */const q=F.t/c.T;s=q>.37&&q<.62?.42:1}F.t+=dt*s;if(F.t>=c.T)F.t%=c.T;dirty=1}
   if(!dirty)return;dirty=0;draw(dt);
-  /* if the phone can't keep up, draw a little coarser */
-  if(st&&raw<.25){sum+=raw;if(++n>=50){const a=sum/n;n=sum=0;F.fps=Math.round(1/a);if(a>1/42&&dpr>1.25){dpr=Math.max(1.25,dpr-.35);size();F.reframe()}else if(a>1/36&&!st.lite){st.lite=1}else if(a>1/13&&st.lite){if(++slowest>2){F.why='slow';flat(true)}}}}}
+  /* if the phone can't keep up, draw a little coarser (30 a second is a phone saving power, not a slow one) */
+  if(st&&raw<.25){sum+=raw;if(++n>=50){const a=sum/n;n=sum=0;F.fps=Math.round(1/a);if(a>1/27&&dpr>1.25){dpr=Math.max(1.25,dpr-.35);size();F.reframe()}else if(a>1/24&&!st.lite){st.lite=1}else if(a>1/12&&st.lite){if(++slowest>2){F.why='slow';flat(true)}}}}}
 /* turn him with a finger */
 export function drag(el,tap){let x=null,y0,mv;el.addEventListener('pointerdown',e=>{x=e.clientX;y0=F.yaw;mv=0});
   el.addEventListener('pointermove',e=>{if(x==null)return;const d=e.clientX-x;if(!mv&&Math.abs(d)>7){mv=1;try{el.setPointerCapture(e.pointerId)}catch(_){}}if(mv){F.yaw=y0-d*.55;F.reframe()}});
