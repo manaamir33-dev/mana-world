@@ -105,6 +105,7 @@ main .ses:not(.fl){padding-bottom:calc(230px + env(safe-area-inset-bottom))}
 .ses h2 span{font:500 15px/1.5 Baloo;color:var(--soft);margin-inline-start:8px;white-space:nowrap}
 .tip{background:linear-gradient(120deg,#FFE3A8,#FFC9A1);color:#4A1F2E}.tip p{font-weight:700;font-size:18px;line-height:1.55}.tip button{font-weight:700;color:#4A1F2E}
 .tip .hh>img{width:60px;height:auto}
+.pk{display:grid;gap:8px;margin-top:12px}.pk li{padding:11px 16px;border-radius:20px;background:var(--tint);font-weight:700;font-size:16.5px;line-height:1.5}.ask b{justify-self:start;max-width:92%;padding:10px 16px;border-radius:18px 18px 18px 6px;background:var(--tint)}
 .ask{display:grid;gap:8px;margin-top:12px}.ask button{text-align:start;padding:10px 16px;border-radius:18px 18px 18px 6px;background:var(--tint);font-weight:700;width:fit-content;max-width:92%}.ask p{justify-self:end;max-width:92%;padding:10px 16px;border-radius:18px 18px 6px 18px;background:linear-gradient(#EE4E69,#D92A49);color:#fff;font-weight:700;line-height:1.5;animation:pop .3s}
 .pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:12px}
 .pics span{position:relative;aspect-ratio:1;border-radius:20px;background:var(--tint);display:block}.pics img{width:100%;height:100%;object-fit:cover;border-radius:20px}.pics .z{display:block;width:100%;height:100%}
