@@ -14,8 +14,9 @@ export async function start(canvas){cv=canvas;
     reachOf=mod.reachOf;const big=Math.max(screen.width,screen.height)*(devicePixelRatio||1)>1700;
     st=mod.makeStage(cv,buf,{shadow:big?1536:1024,mirror:512});
     cv.addEventListener('webglcontextlost',e=>{e.preventDefault();flat(true)});F.mode='3d'}
-  catch(e){flat()}
-  size();F.ready=true;if(pend){const p=pend;pend=null;F.show(...p)}F.onready?.()}
+  catch(e){F.why=String(e&&e.message||e);flat()}
+  if(/[?&]why/.test(location.search)){const p=document.createElement('pre');p.style.cssText='position:fixed;z-index:9;top:60px;left:8px;font:12px monospace;direction:ltr';document.body.append(p);const g=st&&st.r.getContext(),x=g&&g.getExtension('WEBGL_debug_renderer_info');setInterval(()=>p.textContent=[F.mode,F.why||'',F.fps||0,dpr,st?.lite||0,x?g.getParameter(x.UNMASKED_RENDERER_WEBGL):'',F.loadMs].join(' | '),500)}
+  size();F.ready=true;F.loadMs=Math.round(performance.now());if(pend){const p=pend;pend=null;F.show(...p)}F.onready?.()}
 function flat(swap){st=null;if(swap||cv.getContext('2d')==null){const x=cv.cloneNode();cv.replaceWith(x);cv=x}F.mode='2d';F.ready=true;if(F.def&&swap)F.show(F.key,F.def,F.o)}
 function size(){const w=cv.clientWidth||innerWidth,h=cv.clientHeight||innerHeight;if(w==W&&h==H&&st&&st._d==dpr)return;W=w;H=h;dprMax=Math.min(devicePixelRatio||1,2);dpr=Math.min(dpr,dprMax);
   if(st){st.size(W,H,dpr);st._d=dpr}else if(F.mode=='2d'){const r=Math.min(devicePixelRatio||1,2.5);cv.width=Math.round(W*r);cv.height=Math.round(H*r)}dirty=1}
