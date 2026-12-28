@@ -1,5 +1,5 @@
 /* app.js: the screens, laid over the film. Reads PLAN (what), M (how it moves), Store (his numbers). */
-import {film,start,drag} from './film.js?v=1228213318';
+import {film,start,drag} from './film.js?v=1228213534';
 const $=(s,r=document)=>r.querySelector(s),app=$('#app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
