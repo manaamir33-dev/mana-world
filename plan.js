@@ -135,7 +135,7 @@ const sSides=(r,l,o={})=>[...Array.from({length:Math.max(r,l)},(_,i)=>[i<r&&{k:'
 const bike=(min,dose,o={})=>({k:'bike',move:'bike',dose:dose||`${mn(min)} سهلة، وإنت قادر تتكلم`,rows:time(min),...o});
 /* stretches: one drill with a row for each stretch, so the list stays short */
 const ST={fig4:['figure4','Figure 4',2],butter:['butterfly','Butterfly',1],flexor:['hipFlexor','أول الفخدة',2],ham:['hamstring','ورا الفخدة',2],frog:['frog','Frog',1],calf:['calfStretch','السمّانة',2,30]};
-const stretch=(k,min,n,...ks)=>({k,title:'إطالة',move:ST[ks[0]][0],dose:`حوالي ${min} دقايق، شدّة 3 من 10`,rest:0,rows:ks.flatMap(x=>{const[m,l,sd,h=60]=ST[x],N=h<60?1:n;return Array.from({length:N},(_,j)=>(sd==2?[['R',' يمين'],['L',' شمال']]:[['','']]).map(([q,ql])=>({k:x+q+(j+1),l:l+ql+(j?' 2':''),move:m,d:`${h} ثانية`,hold:h}))).flat()})});
+const stretch=(k,min,n,...ks)=>({k,title:'إطالة',move:ST[ks[0]][0],dose:`حوالي ${min} ${min>10?'دقيقة':'دقايق'}، شدّة 3 من 10`,rest:0,rows:ks.flatMap(x=>{const[m,l,sd,h=60]=ST[x],N=h<60?1:n;return Array.from({length:N},(_,j)=>(sd==2?[['R',' يمين'],['L',' شمال']]:[['','']]).map(([q,ql])=>({k:x+q+(j+1),l:l+ql+(j?' 2':''),move:m,d:`${h} ثانية`,hold:h}))).flat()})});
 const done=(...it)=>G('إطالة، وخلصت',it);
 const walkEnd=(min,dose,...st)=>({name:'مشي وإطالة',min:30,items:G('مشي وإطالة، وخلصت',[{k:'walk',move:'walk',dose:`${min} دقيقة ${dose}`,rows:time(min)},...st])});
 const core=[{k:'core',title:'Floor Core',move:'isoDeadBug',dose:'3 لفّات: Dead Bug، كوبري، وقفة الدب، Side Plank Dips. دقيقة راحة بين اللفّات',rest:10,
