@@ -97,8 +97,8 @@ days['2026-12-30']={name:'يوم السلاحين',min:165,effort:'4 من 10 ف�
   {k:'clinch',move:'clinchEntry',dose:'12 دقيقة، والهدف 10 دخلات نضيفة من 10',rows:time(12),why:'الجزء الأول من ركلة الراس اللي بتحبها، من غير الركلة.'},
   {k:'angle',move:'angleExit',dose:'6 دقايق مشي',rows:time(6),why:'تسجّل وتخرج من الناحية اللي مش مستنيك فيها.'}]),...G('في دماغك',[firstAttack])]},calm()]};
 
-days['2026-12-31']={name:'يوم السحب والعصب',min:165,effort:'6 من 10 في الأول، و3 من 10 في السكيل',cue:'عدّ بصوت عالي في كل ثبات. ما تكتمش نفسك.',
- parts:[{name:'سحب وعصب',why:'جذع ما بيتطبّقش، وضهر أعرض',min:75},{name:'سكيل على الأرض ومشي',why:'ارتفاع ومرونة من غير حمل على الكاحل',min:90,brk:'راحة 30 دقيقة. اشرب واقعد'}],
+days['2026-12-31']={name:'يوم السحب والعصب',min:145,effort:'6 من 10 في الأول، و3 من 10 في السكيل',cue:'عدّ بصوت عالي في كل ثبات. ما تكتمش نفسك.',
+ parts:[{name:'سحب وعصب',why:'جذع ما بيتطبّقش، وضهر أعرض',min:75},{name:'سكيل على الأرض ومشي',why:'ارتفاع ومرونة من غير حمل على الكاحل',min:70,brk:'راحة 30 دقيقة. اشرب واقعد'}],
  rounds:[{name:'سحب وعصب',min:75,items:[...G('تسخين',[
   {k:'bike',move:'bike',dose:'10 دقايق سهلة',rows:time(10)}]),...G('الكاحل',ankle(0)),...G('سرعة',[
   {k:'bandDrive',move:'bandDrive',dose:'2 × 8 كل رجل: بسرعة فوق، وبهدوء تحت',rows:sidesets(2,{f:['reps']}),rest:90,why:'قوة رفع الركبة هي بداية كل ركلة.'},
@@ -115,12 +115,11 @@ days['2026-12-31']={name:'يوم السحب والعصب',min:165,effort:'6 من
   ]),...G('نَفَس، وخلصت',[
   {k:'burst',move:'bikeFast',dose:'4 مرات: 20 ثانية سريع، 80 ثانية سهل',rows:[{k:'x',l:'4 مرات',work:20,off:80,n:4}],why:'هجمة، راحة، هجمة. زي الماتش.'},
   {k:'hang',move:'deadHang',dose:'2 × 20 لـ 40 ثانية',rows:sets(2,sec(40)),rest:45}])]},
- {name:'سكيل على الأرض',min:60,effort:'3 من 10',items:[...G('ارتفاع',lifts(2)),...G('لفّة الفخدة لبرّه',[clam]),...G('مرونة',[
+ {name:'سكيل على الأرض',min:40,effort:'3 من 10',items:[...G('ارتفاع',lifts(2)),...G('لفّة الفخدة لبرّه',[clam]),...G('مرونة',[
   {k:'m.ninety',move:'ninety',dose:'7 دقايق بهدوء',rows:time(7)},{k:'m.cars',move:'hipCars',dose:'6 دقايق، دواير بطيئة',rows:time(6)},{k:'m.book',move:'openBook',dose:'7 دقايق، بدّل الناحية',rows:time(7),why:'صدر بيلفّ يعني وسط حر في الركلة.'},
   ]),...G('كور',[
   {k:'pallof',move:'pallof',dose:'2 × 10 خفيف كل ناحية',rows:sidesets(2),rest:30,why:'بيزقّك وإنت ما بتلفّش.'},
-  ]),...G('مذاكرة',[
-  {k:'shots',title:'3 لقطات من ركلاتك',dose:'10 دقايق: اختار 3 صور ثابتة من فيديوهات الأسبوع: الركبة، اللمسة، النزلة. قول إنت شايف إيه الأول وابعتهم في الشات',rows:one()},firstAttack])]},calm()]};
+  ])]},calm()]};
 
 days['2027-01-01']={name:'تيست الجمعة',min:20,effort:'اختبار، وباقي اليوم راحة',cue:'تلت ساعة وتمشي. الراحة النهارده جزء من الخطة، ويومها مكسب.',
  rounds:[{name:'التيست',min:20,items:[
@@ -141,7 +140,6 @@ const done=(...it)=>G('إطالة، وخلصت',it);
 const walkEnd=(min,dose,...st)=>({name:'مشي وإطالة',min:30,items:G('مشي وإطالة، وخلصت',[{k:'walk',move:'walk',dose:`${min} دقيقة ${dose}`,rows:time(min)},...st])});
 const core=[{k:'core',title:'Floor Core',move:'isoDeadBug',dose:'3 لفّات: Dead Bug، كوبري، وقفة الدب، Side Plank Dips. دقيقة راحة بين اللفّات',rest:10,
   rows:[1,2,3].flatMap(i=>[{k:'a'+i,l:`لفّة ${i}`,move:'isoDeadBug',d:'30 ثانية',hold:30},{k:'b'+i,l:`لفّة ${i}`,move:'slBridge',d:'8 عدّات كل رجل'},{k:'c'+i,l:`لفّة ${i}`,move:'bearTaps',d:'30 ثانية',hold:30},{k:'d'+i,l:`لفّة ${i}`,move:'sidePlankDips',d:'10 عدّات كل ناحية',rest:60}]),why:'اللفّة اللي حبيتها. الجذع بيوصّل القوة من الأرض للركلة.'}];
-const watch={k:'watch',title:'ماتش على الموبايل',dose:'20 دقيقة: لاعب طويل بيلعب بالرجل القدّامية. وقّف قبل كل هجمة وقول: Push، ركلة، ولا Fake؟ واكتب 3 سطور',rows:time(20),why:'بتدرّب عينك تقرا قبل ما جسمك يتحرك.'};
 const cars=(min)=>({k:'m.cars',move:'hipCars',dose:`${mn(min)}، دواير بطيئة وبدّل بين الرجلين`,rows:time(min)});
 const ninety=min=>({k:'m.ninety',move:'ninety',dose:`${mn(min)} بهدوء`,rows:time(min)});
 const clinchFloor=[{k:'ground',move:'groundKick',dose:'3 × 5 بطيء وواطي، والإيد ثابتة على الأرض',rows:sets(3),rest:45,why:'أول سلّمة في ركلة الراس اللي بتحبها، من الأرض وبهدوء.'},{k:'clinch',move:'clinchEntry',dose:'10 دخلات مشي، سيب وانزل على البنش',rows:one(),why:'الدخلة والخروج، من غير الركلة.'}];
@@ -153,8 +151,8 @@ const same='راحة 30 دقيقة. اشرب واقعد',apart='راحة 4 سا�
 const week=(w,D)=>{const R0=4+w; /* reps of the straight-leg holds */
 const up=w==2?'لو كملت كل العدّات المرة اللي فاتت، زوّد أصغر طارة':'وفاضل عندك 3';
 /* السبت: رجل */
-days[D[0]]={name:'يوم الرجل',min:180,effort:'6 من 10 في الأول، و3 من 10 في السكيل',cue:'زقّ الأرض. كل ركلة بتبدأ من تحت.',
- parts:[{name:'رجل',why:'زقّة الأرض اللي ورا كل ركلة',min:90},{name:'سكيل على الأرض',why:'ارتفاع وكور، ورجلك مرتاحة',min:90,brk:apart}],
+days[D[0]]={name:'يوم الرجل',min:160,effort:'6 من 10 في الأول، و3 من 10 في السكيل',cue:'زقّ الأرض. كل ركلة بتبدأ من تحت.',
+ parts:[{name:'رجل',why:'زقّة الأرض اللي ورا كل ركلة',min:90},{name:'سكيل على الأرض',why:'ارتفاع وكور، ورجلك مرتاحة',min:70,brk:apart}],
  rounds:[{name:'رجل',min:90,items:[...G('تسخين',[bike(10)]),...G('الكاحل',ankle(0)),...G('تحريك الوسط',[
   {k:'swing',move:'legSwing',dose:'15 كل رجل، والمدى يزيد لوحده',rows:both(),rest:0},{k:'m.cars',move:'hipCars',dose:'5 دواير بطيئة كل رجل',rows:both(),rest:0}]),
   ...G('سرعة',[{k:'strapSide',move:'strapSide',dose:'2 × 5 كل رجل: زقّ الحزام ثانية بأقصى سرعة، وسيب 4 ثواني',rows:sidesets(2),rest:60,why:'سرعة الوسط وهو بيفتح على الجنب. اللي بيركلوا أحسن أسرع فيها بوضوح.'}]),
@@ -162,7 +160,7 @@ days[D[0]]={name:'يوم الرجل',min:180,effort:'6 من 10 في الأول،
    {k:'split',move:'splitSquat',dose:'3 × 8 كل رجل، اليمين قدّام الأول',rows:sidesets(3,kr),rest:75,why:'الرجل اليمين الواقفة هي اللي بتفتح أحسن بوش عندك.'},
    press('hipthrust','hipThrust',3,`3 × 8 لـ 10. ${up}`,{why:'المقعدة ورا الركلة، وفرامل الرجل الواقفة.'}),
    {k:'curl',move:'legCurl',dose:'2 × 10، والرجوع في 3 ثواني',rows:sets(2,kr),rest:75,why:'توازن للركبة.'}]),...done(stretch('stretch',8,1,'ham','flexor','frog','calf'))]},
- {name:'سكيل على الأرض',min:60,effort:easy2,items:[...G('رجل مفرودة',floorLegs()),...G('لفّة الفخدة لبرّه',[clam]),...G('كور',core),...G('ركلة الـ Clinch من الأرض',clinchFloor),...G('مذاكرة',[watch])]},
+ {name:'سكيل على الأرض',min:40,effort:easy2,items:[...G('رجل مفرودة',floorLegs()),...G('لفّة الفخدة لبرّه',[clam]),...G('كور',core),...G('ركلة الـ Clinch من الأرض',clinchFloor)]},
  walkEnd(15,'سهلة',stretch('stretch2',15,2,'fig4','frog','flexor','ham'))]};
 /* الأحد: نَفَس سهل */
 days[D[1]]={name:'يوم النَفَس',min:180,effort:'4 من 10 في الأول، و3 من 10 في السكيل',cue:'النهارده بتبني الراوند التالت. سهل يعني سهل.',
@@ -170,8 +168,8 @@ days[D[1]]={name:'يوم النَفَس',min:180,effort:'4 من 10 في الأو
  rounds:[{name:'نَفَس',min:90,items:[...G('نَفَس',[{k:'bike40',move:'bike',dose:'40 دقيقة ثابتة: نَفَسك مسموع، وتعرف تقول جملة كاملة. آخر 5 دقايق أسرع سنّة',rows:time(40,{f:['lvl']}),why:'ده الأساس اللي بيخليك فايق في الراوند التالت.'}]),
   ...G('الكاحل',ankle(0)),...G('الارتفاع',height(3,R0)),...done(cars(7),stretch('stretch',8,1,'fig4','butter','flexor','ham'))]},
  {name:'خطوات وكومبو',min:60,effort:easy2,items:[...G('خطوات',[lines(12)]),...G('الكومبو',[{k:'combo',move:'combo',dose:'4 × 4 مشي وبطيء',rows:sets(4),rest:45,why:'5 حركات تبقى حركة واحدة في دماغك قبل ما تبقى سريعة.'}]),
-  ...G('تفادي وسلاح',[{k:'soft',move:'softBall',dose:'6 × 6: تفادي صغير وبعده Punch شمال',rows:sets(6),rest:45,why:'تميل وترد، مش تهرب.'},{k:'backkick',move:'backKick',dose:'3 × 5 شمال بطيء، والحيطة جنبك',rows:sets(3),rest:60,why:'بصّ، الكتف، خط مستقيم، وحطّ رجلك.'},
-   {k:'change',move:'stanceChange',dose:'3 × 5 مشي، من وقفة البوش لوقفة السلاح',rows:sets(3),rest:45,why:'الشمال قدّام للبوش، وورا للتيتشاجي والبانش.'}]),...G('كور',core)]},
+  ...G('تفادي وتيتشاجي',[{k:'soft',move:'softBall',dose:'6 × 6: تفادي صغير وبعده Punch شمال',rows:sets(6),rest:45,why:'تميل وترد، مش تهرب.'},{k:'backkick',move:'backKick',dose:'3 × 5 شمال بطيء، والحيطة جنبك',rows:sets(3),rest:60,why:'بصّ، الكتف، خط مستقيم، وحطّ رجلك.'},
+   {k:'change',move:'stanceChange',dose:'3 × 5 مشي، من وقفة البوش للوقفة اللي الشمال فيها ورا',rows:sets(3),rest:45,why:'الشمال قدّام للبوش، وورا للتيتشاجي والبانش.'}]),...G('كور',core)]},
  {name:'إطالة',min:30,items:G('إطالة طويلة، وخلصت',[crHam,stretch('stretch2',20,2,'fig4','butter','flexor','frog','calf'),{k:'m.book',move:'openBook',dose:'5 دقايق، بدّل الناحية',rows:time(5)}])}]};
 /* الاثنين: هجمات وإيد */
 days[D[2]]={name:'يوم الهجمات',min:180,effort:w==1?'6 من 10 في الأول، و3 من 10 في السكيل':'من 6 لـ 8 من 10 في الأول، و3 من 10 في السكيل',cue:w==1?'هجمة، راحة، هجمة. كلهم بنفس السرعة.':'أول شغل تقيل في المعسكر. الرابعة تطلع بنفس سرعة الأولى.',
@@ -187,8 +185,8 @@ days[D[2]]={name:'يوم الهجمات',min:180,effort:w==1?'6 من 10 في ا�
    {k:'slowpush',move:'pushExtend',dose:'3 × 5 كل ناحية، وثبّت 3 ثواني وإنت مفرود',rows:sidesets(3),rest:30,why:'نفس البوش بتاعك، بطيء لحد ما يبقى ناعم.'}]),...G('الارتفاع',height(2,R0)),...G('لفّة الفخدة لبرّه',[clam]),...G('كور',core),...G('مرونة',[{...ninety(6),k:'m.ninety2'},cars(4)])]},
  walkEnd(20,'سريع، وإنت قادر تتكلم',stretch('stretch2',10,1,'fig4','frog','flexor','ham'))]};
 /* الثلاثاء: زقّ وعصب */
-days[D[3]]={name:'يوم الزقّ والعصب',min:180,effort:'6 من 10 في الأول، و3 من 10 في السكيل',cue:'رجل قدّامية محدش يتنيها.',
- parts:[{name:'زقّ وعصب',why:'رجل قدّامية محدش يتنيها، وبانش أتقل',min:90},{name:'سكيل على الأرض',why:'عينك ومرونتك، ورجلك مرتاحة',min:90,brk:same}],
+days[D[3]]={name:'يوم الزقّ والعصب',min:160,effort:'6 من 10 في الأول، و3 من 10 في السكيل',cue:'رجل قدّامية محدش يتنيها.',
+ parts:[{name:'زقّ وعصب',why:'رجل قدّامية محدش يتنيها، وبانش أتقل',min:90},{name:'سكيل على الأرض',why:'ارتفاع ومرونة، ورجلك مرتاحة',min:70,brk:same}],
  rounds:[{name:'زقّ وعصب',min:90,items:[...G('تسخين',[bike(10)]),...G('الكاحل',ankle(0)),...G('سرعة',[{k:'strapDrive',move:'strapDrive',dose:'3 × 5 كل رجل: زقّ ثانية بسرعة وبقوة، وسيب 4 ثواني',rows:sidesets(3),rest:90,why:'رفع الركبة بسرعة هو بداية كل ركلة.'}]),
   ...G('العصب',[{k:'legiso',move:'legIso',dose:'5 ثواني × 6 يمين و5 شمال، نصهم والركبة 90 ونصهم شبه مفرودة. مفيش جهاز يتقفل؟ نام وزقّ الحيطة بباطن رجلك',rows:sidesets(6,{hold:5},5),rest:30,why:'رجل واقفة ما بتتنيش تحت الضغط.'},
    {k:'pallof',move:'pallof',dose:'3 × 10 ثواني ثبات كل ناحية',rows:sidesets(3,{hold:10}),rest:20,why:'بيزقّك وإنت ما بتلفّش.'},{k:'suitcase',move:'suitcase',dose:'2 × 20 لـ 30 ثانية كل ناحية',rows:sidesets(2,{f:['kg','sec']}),rest:45,why:'جذع واقف مستقيم والحمل على ناحية واحدة.'},
@@ -196,30 +194,29 @@ days[D[3]]={name:'يوم الزقّ والعصب',min:180,effort:'6 من 10 في
   ...G('صدر وضهر، بدّل بينهم',[lift('incline','incline',3,`3 × 8 لـ 10. ${w==2?up:'فاضل عندك 3'}`,{why:'البانش وأعلى الصدر.'}),lift('cablerow','cableRow',3,`3 × 8 لـ 10. ${w==2?up:'فاضل عندك 3'}`,{why:'جارد ما بينزلش.'})]),
   ...G('كتف وخلفية، بدّل بينهم',[{k:'lateral',move:'lateral',dose:'3 × 12 لـ 15',rows:sets(3,kr),rest:60,why:'كتف أعرض وجارد ما بينزلش.'},{k:'curl',move:'legCurl',dose:'2 × 10، والرجوع في 3 ثواني',rows:sets(2,kr),rest:75,why:'رجلك محتاجة يوم تاني في الأسبوع أكتر من دراعك.'}]),
   ...done(stretch('stretch',8,1,'flexor','fig4','butter','calf'))]},
- {name:'سكيل على الأرض',min:60,effort:easy2,items:[...G('مذاكرة',[watch]),...G('رجل مفرودة',floorLegs()),...G('ركلة الـ Clinch من الأرض',clinchFloor),...G('مرونة',[ninety(8),cars(5),{k:'m.book',move:'openBook',dose:'5 دقايق، بدّل الناحية',rows:time(5),why:'صدر بيلفّ يعني وسط حر في الركلة.'}])]},
+ {name:'سكيل على الأرض',min:40,effort:easy2,items:[...G('رجل مفرودة',floorLegs()),...G('ركلة الـ Clinch من الأرض',clinchFloor),...G('مرونة',[ninety(8),cars(5),{k:'m.book',move:'openBook',dose:'5 دقايق، بدّل الناحية',rows:time(5),why:'صدر بيلفّ يعني وسط حر في الركلة.'}])]},
  walkEnd(15,'سهلة',crHam,stretch('stretch2',11,2,'fig4','frog','flexor'))]};
-/* الأربعاء: السلاحين */
+/* الأربعاء: تيتشاجي وبانش وارتفاع */
 const T2=k=>({...days['2026-12-29'].rounds[0].items.find(x=>x.k==k),g:undefined}); // the same test as Numbers Day
 const mark=(k,move,film)=>({k,move,dose:'أعلى ارتفاع نضيف، ثبّت ثانيتين، وعلّم على الحيطة عند الكعب',rows:both({f:['cm']}),rest:30,...(film?{film:1,why:'بنقارنها بعلامة يوم الأرقام.'}:{})});
-days[D[4]]={name:'يوم السلاحين',min:180,effort:'4 من 10 في الأول، و3 من 10 في السكيل',cue:'التيتشاجي: بصّ، الكتف، خط مستقيم، وحطّ رجلك.',shoot:['التيتشاجي الشمال من الجنب',...(w==2?['ركلة اللفّ البطيئة من الجنب']:[])],
- parts:[{name:'السلاحين والارتفاع',why:'التيتشاجي الشمال والـ Punch الشمال',min:90},{name:'ستايل',why:'دخولك وخروجك، زي ما هتلعبهم',min:90,brk:apart}],
- rounds:[{name:'السلاحين',min:90,items:[...G('تسخين',[bike(10)]),...G('الكاحل',[...ankle(2),...(w==2?[calfIso]:[])]),...(w==2?G('قياس الارتفاع',[mark('t.front','liftFront'),mark('t.side','liftSide'),mark('t.kick','slowKick',1),T2('t.hiprot'),T2('t.fallout'),T2('t.slr')]):[]),...G('الارتفاع',w==2?height(3).slice(2):height(3,R0)),
-  ...G('السلاحين',[{k:'ball',move:'ballThrow',dose:'3 × 5 كل ناحية، كورة 3 كيلو',rows:sidesets(3),rest:45,why:'الجذع بيلفّ قبل الرجل، ودي بداية سرعة الركلة.'},{k:'punch',move:'leftPunch',dose:'4 × 5 على الشنطة، 5 ثواني بين كل واحدة',rows:sets(4),rest:75,why:'ناشف لحظة اللمس بس. ده «العصب».'},
+days[D[4]]={name:'يوم التيتشاجي والبانش',min:170,effort:'4 من 10 في الأول، و3 من 10 في السكيل',cue:'التيتشاجي: بصّ، الكتف، خط مستقيم، وحطّ رجلك.',shoot:['التيتشاجي الشمال من الجنب',...(w==2?['ركلة اللفّ البطيئة من الجنب']:[])],
+ parts:[{name:'تيتشاجي وبانش وارتفاع',why:'الاتنين بالشمال وبهدوء، وركلتك تعلى',min:90},{name:'ستايل',why:'دخولك وخروجك، زي ما هتلعبهم',min:80,brk:apart}],
+ rounds:[{name:'تيتشاجي وبانش',min:90,items:[...G('تسخين',[bike(10)]),...G('الكاحل',[...ankle(2),...(w==2?[calfIso]:[])]),...(w==2?G('قياس الارتفاع',[mark('t.front','liftFront'),mark('t.side','liftSide'),mark('t.kick','slowKick',1),T2('t.hiprot'),T2('t.fallout'),T2('t.slr')]):[]),...G('الارتفاع',w==2?height(3).slice(2):height(3,R0)),
+  ...G('تيتشاجي وبانش',[{k:'ball',move:'ballThrow',dose:'3 × 5 كل ناحية، كورة 3 كيلو',rows:sidesets(3),rest:45,why:'الجذع بيلفّ قبل الرجل، ودي بداية سرعة الركلة.'},{k:'punch',move:'leftPunch',dose:'4 × 5 على الشنطة، 5 ثواني بين كل واحدة',rows:sets(4),rest:75,why:'ناشف لحظة اللمس بس. ده «العصب».'},
    {k:'backkick',move:'backKick',dose:'3 × 5 بطيء، وثبّت ثانيتين بعد النزلة',rows:sets(3),rest:75,film:1,why:'4 نقط لما الراس والكتف يلفّوا. شوف الفيديو قبل الست الأخيرة.'}]),...G('نَفَس ثابت',[bike(w==2?10:15,`${w==2?10:15} دقيقة ثابتة: نَفَسك مسموع، وتعرف تقول جملة كاملة`,{k:'bike2'})]),...done(...(w==2?[]:[ninety(4)]),stretch('stretch',8,1,'fig4','butter','flexor','calf'))]},
- {name:'ستايل',min:60,effort:easy2,items:[...G('دخول وخروج',[{k:'branch',move:'comboBranch',dose:'3 × 4 مشي وبطيء',rows:sets(3),rest:60,why:'لو اندفع عليك بعد البوش، رجلك جاهزة ورا للتيتشاجي.'},
+ {name:'ستايل',min:50,effort:easy2,items:[...G('دخول وخروج',[{k:'branch',move:'comboBranch',dose:'3 × 4 مشي وبطيء',rows:sets(3),rest:60,why:'لو اندفع عليك بعد البوش، رجلك جاهزة ورا للتيتشاجي.'},
    lines(10,{dose:'10 مرات: 30 شغل، 30 راحة، وتجمّد لحظة على كل خط',why:'التجميد بيوريك وزنك فين في كل مدى.'}),{k:'soft',move:'softBall',dose:'5 × 6: تفادي صغير وبعده Punch شمال',rows:sets(5),rest:45,why:'تميل وترد، مش تهرب.'},
-   {k:'clinch',move:'clinchEntry',dose:'12 دقيقة مشي، والهدف 10 دخلات نضيفة من 10',rows:time(12),why:'الجزء الأول من ركلة الراس اللي بتحبها، من غير الركلة.'},{k:'angle',move:'angleExit',dose:'6 دقايق مشي',rows:time(6),why:'تسجّل وتخرج من الناحية اللي مش مستنيك فيها.'}]),...G('في دماغك',[firstAttack])]},
+   {k:'clinch',move:'clinchEntry',dose:'12 دقيقة مشي، والهدف 10 دخلات نضيفة من 10',rows:time(12),why:'الجزء الأول من ركلة الراس اللي بتحبها، من غير الركلة.'},{k:'angle',move:'angleExit',dose:'6 دقايق مشي',rows:time(6),why:'تسجّل وتخرج من الناحية اللي مش مستنيك فيها.'}])]},
  walkEnd(20,'سريع، وإنت قادر تتكلم',stretch('stretch2',10,1,'fig4','frog','flexor','ham'))]};
 /* الخميس: سحب وعصب */
-days[D[5]]={name:'يوم السحب والعصب',min:180,effort:(w==2?'7':'6')+' من 10 في الأول، و3 من 10 في السكيل',cue:'عدّ بصوت عالي في كل ثبات. ما تكتمش نفسك.',
- parts:[{name:'سحب وعصب',why:'جذع ما بيتطبّقش، وضهر أعرض',min:90},{name:'سكيل على الأرض',why:'ارتفاع ومرونة من غير حمل على الكاحل',min:90,brk:same}],
+days[D[5]]={name:'يوم السحب والعصب',min:160,effort:(w==2?'7':'6')+' من 10 في الأول، و3 من 10 في السكيل',cue:'عدّ بصوت عالي في كل ثبات. ما تكتمش نفسك.',
+ parts:[{name:'سحب وعصب',why:'جذع ما بيتطبّقش، وضهر أعرض',min:90},{name:'سكيل على الأرض',why:'ارتفاع ومرونة من غير حمل على الكاحل',min:70,brk:same}],
  rounds:[{name:'سحب وعصب',min:90,items:[...G('تسخين',[bike(10)]),...G('الكاحل',ankle(0)),...G('سرعة',[{k:'bandDrive',move:'bandDrive',dose:'3 × 8 كل رجل: بسرعة فوق، وبهدوء تحت',rows:sidesets(3,{f:['reps']}),rest:90,why:'قوة رفع الركبة هي بداية كل ركلة.'}]),
   ...G('العصب',[{k:'splitHold',move:'splitHold',dose:'20 لـ 30 ثانية: 3 واليمين قدّام، 2 والشمال قدّام',rows:sidesets(3,sec(30),2),rest:45,why:'رجل واقفة ما بتتنيش تحت الضغط.'},{k:'birdDog',move:'birdDog',dose:'3 × 10 ثواني كل ناحية',rows:sidesets(3,{hold:10}),rest:20,why:'ضهر ناشف وإنت رافع رجلك.'},{k:'splank',move:'sidePlank',dose:'3 وبعدين 2 وبعدين 1، كل ثبات 10 ثواني، كل ناحية',rows:both(),rest:30}]),
   ...G('ضهر وكتف، بدّل بينهم',[lift('pulldown','pulldown',3,`3 × 8 لـ 10. ${w==2?up:'فاضل عندك 3'}`),{k:'lateral',move:'lateral',dose:'2 × 12 لـ 15',rows:sets(2,kr),rest:60,why:'كتف أعرض وجارد ما بينزلش.'},lift('row','chestRow',3,`3 × 8 لـ 10. ${w==2?up:'فاضل عندك 3'}`),{k:'face',move:'facePull',dose:'2 × 12 لـ 15',rows:sets(2,kr),rest:60}]),
   ...G('الضامة',[{k:'cope',move:'copenhagen',dose:'2 × 15 لـ 20 ثانية كل ناحية. وجع في الضامة؟ وقّف',rows:sidesets(2,sec(20)),rest:45,why:'الضامة هي اللي بتشيل الرجل العالية.'}]),
   ...G('نَفَس',[w==1?{k:'burst',move:'bikeFast',dose:'4 مرات: 30 ثانية سريع، 90 ثانية سهل',rows:[{k:'x',l:'4 مرات',work:30,off:90,n:4}],why:'هجمة، راحة، هجمة. زي الماتش.'}:{k:'hard',move:'bikeHard',dose:'3 مرات: 3 دقايق جامد، و3 دقايق سهل. بس لو كملت الأربعة بتوع الاتنين بنفس السرعة. ما كملتش؟ 6 × 20 ثانية سريع و60 سهل',rows:[{k:'x',l:'3 مرات',work:180,off:180,n:3,f:['lvl']}],why:'مرتين في الأسبوع أحسن من مرة عشان نَفَسك يرجع.'},{k:'hang',move:'deadHang',dose:'2 × 20 لـ 40 ثانية',rows:sets(2,sec(40)),rest:45}]),...done(stretch('stretch',8,1,'flexor','fig4','butter','calf'))]},
- {name:'سكيل على الأرض',min:60,effort:easy2,items:[...G('ارتفاع',lifts(2,R0)),...G('لفّة الفخدة لبرّه',[clam]),...G('مرونة',[ninety(6),cars(5),{k:'m.book',move:'openBook',dose:'7 دقايق، بدّل الناحية',rows:time(7),why:'صدر بيلفّ يعني وسط حر في الركلة.'}]),...G('كور',[{k:'pallof',move:'pallof',dose:'2 × 10 خفيف كل ناحية',rows:sidesets(2),rest:30,why:'بيزقّك وإنت ما بتلفّش.'}]),
-  ...G('مذاكرة',[{k:'shots',title:'3 لقطات من ركلاتك',dose:'10 دقايق: اختار 3 صور ثابتة من فيديوهات الأسبوع: الركبة، اللمسة، النزلة. قول إنت شايف إيه الأول وابعتهم في الشات',rows:one()},firstAttack])]},
+ {name:'سكيل على الأرض',min:40,effort:easy2,items:[...G('ارتفاع',lifts(2,R0)),...G('لفّة الفخدة لبرّه',[clam]),...G('مرونة',[ninety(6),cars(5),{k:'m.book',move:'openBook',dose:'7 دقايق، بدّل الناحية',rows:time(7),why:'صدر بيلفّ يعني وسط حر في الركلة.'}]),...G('كور',[{k:'pallof',move:'pallof',dose:'2 × 10 خفيف كل ناحية',rows:sidesets(2),rest:30,why:'بيزقّك وإنت ما بتلفّش.'}])]},
  walkEnd(20,'سريع، وإنت قادر تتكلم',stretch('stretch2',10,1,'fig4','frog','flexor','ham'))]};
 /* الجمعة: التيست */
 const T=w==1?[12,17,18,45,'6 نضاف كل رجل عند علامتك، والرجلين في مستوى واحد']:[14,20,20,50,'6 نضاف كل رجل، فوق علامتك بـ 5 سم'];

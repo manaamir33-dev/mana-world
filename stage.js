@@ -1,6 +1,6 @@
 /* stage.js: the dark hall. Light, floor, equipment, the light trail and the camera. */
 import * as T from './three.js';
-import {unpack,makeBody} from './athlete.js?v=1228221723';
+import {unpack,makeBody} from './athlete.js?v=1230053829';
 const Rig=globalThis.Rig,D2R=Math.PI/180,V=a=>new T.Vector3(a[0],a[1],a[2]);
 export const LOOK={bg:0x07090f,floor:0x0b0e16,accent:0xffa24a};
 
