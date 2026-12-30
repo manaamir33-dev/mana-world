@@ -1,5 +1,5 @@
 /* app.js: the screens, laid over the film. Reads PLAN (what), M (how it moves), Store (his numbers). */
-import {film,start,drag} from './film.js?v=1230055051';
+import {film,start,drag} from './film.js?v=1230171715';
 const $=(s,r=document)=>r.querySelector(s),app=$('#app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -19,7 +19,7 @@ const buzz=()=>{try{navigator.vibrate?.(28)}catch(e){}try{$('#hap').click()}catc
 /* ---- workout helpers ---- */
 /* a day is one or two workouts. The first round is تمرينة 1, everything after it is تمرينة 2 (a day can say otherwise with round.p) */
 const pOf=(r,ri)=>r.p??(ri?1:0);
-const items=d=>d.rounds.flatMap((r,ri)=>r.items.map(it=>({...it,ri,r,p:pOf(r,ri)})));
+const items=d=>d.rounds.flatMap((r,ri)=>r.items.map(it=>({...PLAN.clear(it),ri,r,p:pOf(r,ri)})));
 const nParts=d=>1+Math.max(...d.rounds.map(pOf));
 const partOf=(d,p)=>{const rs=d.rounds.filter((r,i)=>pOf(r,i)==p);return{name:rs[0]?.name,min:rs.reduce((a,r)=>a+(r.min||0),0),brk:rs[0]?.brk,...(d.parts?.[p]||{}),its:items(d).filter(i=>i.p==p)}};
 const pName=(d,p)=>nParts(d)>1?'تمرينة '+(p+1):'';

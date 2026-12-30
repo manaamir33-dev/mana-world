@@ -1,6 +1,6 @@
 /* stage.js: the dark hall. Light, floor, equipment, the light trail and the camera. */
 import * as T from './three.js';
-import {unpack,makeBody} from './athlete.js?v=1230055051';
+import {unpack,makeBody} from './athlete.js?v=1230171715';
 const Rig=globalThis.Rig,D2R=Math.PI/180,V=a=>new T.Vector3(a[0],a[1],a[2]);
 export const LOOK={bg:0x07090f,floor:0x0b0e16,accent:0xffa24a};
 
@@ -11,7 +11,7 @@ function muscles(b){const J=b.J,h=J['upperleg01.R'][0],k=J['lowerleg01.R'][0],a=
     glute:[[[-9,hy+4,8],[-9,hy-5,8]],8.5,[-1,0,.2]],sideglute:[[[-3,hy+9,13],[-2,hy+2,16]],7,Object.assign([-.2,.1,1],{side:Object.assign([.4,.1,1],{r:11})})],hip:[[[7,hy+4,8],[8,hy-5,9]],6,[1,0,.2]],
     calf:[[L(k,a,.12,[-5,0,0]),L(k,a,.5,[-5,0,0])],6.5,Object.assign([-1,0,0],{side:Object.assign([-.6,0,.65],{r:10.5})})],shin:[[L(k,a,.12,[3,0,2]),L(k,a,.7,[3,0,1])],4,[1,0,.6]],foot:[[a,t],6,null],
     abs:[[[10,hy+4,2],[11,hy+31,2]],8,[1,0,0]],obl:[[[2,hy+9,14],[2,hy+27,14]],7.5,[.2,0,1]],lowback:[[[-10,hy+6,4],[-11,hy+24,4]],5.5,[-1,0,0]],back:[[[-13,122,6],[-10,142,8]],8.5,[-1,0,0]],
-    lat:[[[-7,116,13],[-6,132,16]],8.5,[-.8,0,.6]],chest:[[[11,131,5],[9,133,14]],8,[1,0,0]],sh:[[[sh[0],sh[1]+2,sh[2]+1],L(sh,el,.32)],8,null],tri:[[L(sh,el,.25,[-3,0,1]),L(sh,el,.85,[-3,-1,1])],5,[-1,0,.3]],
+    lat:[[[-7,116,13],[-6,132,16]],8.5,[-.8,0,.6]],chest:[[[11,131,5],[9,133,14]],8,[1,0,0]],sh:[[[sh[0],sh[1]+2,sh[2]+1],L(sh,el,.32)],8,null],tri:[[L(sh,el,.25,[-3,0,1]),L(sh,el,.85,[-3,-1,1])],5,[-1,0,.3]],bi:[[L(sh,el,.3,[3.5,0,0]),L(sh,el,.88,[3.5,-1,0])],5,[1,0,.25]],
     fore:[[L(el,wr,.05),L(el,wr,.6)],6,null]}}
 function maskOf(geo,m,side,cloth){const p=geo.attributes.position.array,n=geo.attributes.normal.array,nv=p.length/3,o=new Float32Array(nv),[[A,B],r,dir_]=m,dir=cloth&&dir_&&dir_.side?dir_.side:dir_,rr=dir&&dir.r||r,ab=[B[0]-A[0],B[1]-A[1],B[2]-A[2]],l2=ab[0]**2+ab[1]**2+ab[2]**2||1;
   for(let i=0;i<nv;i++){const x=p[i*3],y=p[i*3+1],z=p[i*3+2]*side;if(z<-2.5)continue;let t=((x-A[0])*ab[0]+(y-A[1])*ab[1]+(z-A[2])*ab[2])/l2;t=t<0?0:t>1?1:t;const d=Math.hypot(x-A[0]-ab[0]*t,y-A[1]-ab[1]*t,z-A[2]-ab[2]*t)/(cloth?rr*1.2:r);if(d>1.25)continue;
