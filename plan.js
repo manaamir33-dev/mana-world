@@ -81,14 +81,14 @@ const calm=()=>({name:'مشي وإطالة',min:30,items:G('مشي وإطالة�
   {k:'st.flexor',move:'hipFlexor',dose:'60 ثانية كل ناحية، شدّة 3 من 10',rows:both({hold:60}),rest:0}])});
 const firstAttack={k:'first',title:'أول هجمة وعينك مقفولة',dose:'10 دقايق. اقعد، غمّض، وشوف أول هجمة ليك من جوّه عينيك: خطوة، Push، دخول، تسجيل، وخروج',rows:time(10),why:'أول ما الماتش يبدأ جسمك يبقى عملها قبل كده.'};
 
-days['2026-12-30']={name:'يوم السلاحين',min:165,effort:'4 من 10 في الأول، و3 من 10 في السكيل',
+days['2026-12-30']={name:'يوم التيتشاجي والبانش',min:165,effort:'4 من 10 في الأول، و3 من 10 في السكيل',
  cue:'التيتشاجي: بصّ، الكتف، خط مستقيم، وحطّ رجلك.',shoot:['التيتشاجي الشمال من الجنب'],
  parts:[{name:'تيتشاجي وبانش وارتفاع',why:'التيتشاجي الشمال والـ Punch الشمال',min:75},{name:'ستايل ومشي',why:'دخولك وخروجك بهدوء، وتقفل بإطالة',min:90,brk:'راحة 4 ساعات على الأقل، أو 30 دقيقة لو ورا بعض'}],
  rounds:[{name:'مهارة وقوة',min:75,items:[...G('تسخين',[
   {k:'bike',move:'bike',dose:'10 دقايق سهلة، وإنت قادر تتكلم',rows:time(10)}]),...G('الكاحل',ankle(0)),...G('الارتفاع',height(2)),...G('تيتشاجي وبانش',[
   {k:'ball',move:'ballThrow',dose:'2 × 5 كل ناحية، كورة 3 كيلو',rows:sidesets(2),rest:45,why:'الجذع بيلفّ قبل الرجل، ودي بداية سرعة الركلة.'},
   {k:'punch',move:'leftPunch',dose:'4 × 5 على الشنطة، 5 ثواني بين كل واحدة',rows:sets(4),rest:60,why:'ناشف لحظة اللمس بس. ده «العصب».'},
-  {k:'backkick',move:'backKick',dose:'2 × 5 بطيء، والحيطة جنبك',rows:sets(2),rest:60,film:1,why:'سلاحك الأول: 4 نقط لما الراس والكتف يلفّوا.'},
+  {k:'backkick',move:'backKick',dose:'2 × 5 بطيء، والحيطة جنبك',rows:sets(2),rest:60,film:1,why:'أقوى ركلة عندك: 4 نقط لما الراس والكتف يلفّوا.'},
   ]),...G('نَفَس سهل',[{k:'bike2',move:'bike',dose:'15 دقيقة ثابتة: نَفَسك مسموع، وتعرف تقول جملة كاملة',rows:time(15)}]),...G('مرونة الوسط، وخلصت',[{k:'m.ninety',move:'ninety',dose:'5 دقايق بهدوء',rows:time(5)},{k:'m.cars',move:'hipCars',dose:'5 دواير بطيئة كل رجل',rows:both(),rest:0}])]},
  {name:'ستايل',min:60,effort:'3 من 10',items:[...G('دخول وخروج',[
   {k:'branch',move:'comboBranch',dose:'3 × 4 مشي وبطيء، 12 دقيقة',rows:sets(3),rest:60,why:'لو اندفع عليك بعد البوش، رجلك جاهزة ورا للتيتشاجي.'},
@@ -238,7 +238,7 @@ const targets={'t.balance':{f:'sec',side:'R',l:'توازن، عين مقفولة
  't.push':{f:'sec',l:'Push Hold',u:'ث',s:[['2027-01-01',15],['2027-01-08',18],['2027-01-15',20],['2027-01-22',23],['2027-01-29',27],['2027-02-05',30]]},
  't.splank':{f:'sec',l:'Side Plank',u:'ث',s:[['2027-01-08',45],['2027-01-15',50],['2027-01-22',50],['2027-01-29',55],['2027-02-05',60]]}};
 /* لسه مقفولة: بالاسم بس، من غير حركة */
-const locked=['نطّ وحبل وBounce','Doubles','الركلة السريعة على هدف','ركلة الراس بسرعة','Box Jump','Sprints','النطّ وإنت رافع الرجل القدّامية','الركلة من الـ Clinch في الماتش','Twist Kick','تلامس كامل'];
+const locked=['الحبل والنطّ برجل واحدة','Doubles','الركلة السريعة على هدف','ركلة الراس بسرعة','Box Jump عالي','Sprints','النطّ وإنت رافع الرجل القدّامية','الركلة من الـ Clinch في الماتش','Twist Kick','تلامس كامل'];
 /* which leg stands and which one works, said in every row. A bare "يمين 1" gets its word from the movement; keys never change */
 const SIDE={balance:'واقف',heelRaise:'واقف',soleus:'واقف',calfLoad:'واقف',pushHold:'واقف',kneeHold:'واقف',wallStack:'واقف',
  liftFront:'رافع',liftSide:'رافع',legLift:'رافع',legLiftSide:'رافع',legSwing:'مرجحة',hipCars:'دواير',slowKick:'ركلة',pushExtend:'بوش',
@@ -247,7 +247,7 @@ const SIDE={balance:'واقف',heelRaise:'واقف',soleus:'واقف',calfLoad:'
 const NOTE={balance:'الرجل المكتوبة هي اللي ساند عليها، والتانية في الهوا. حافي.',copenhagen:'الرجل المكتوبة هي اللي فوق، ركبتها على البنش.',bandDrive:'الرجل المكتوبة هي اللي بتطلع، والتانية على الأرض.',strapDrive:'الرجل المكتوبة هي اللي بتزقّ.',strapSide:'الرجل المكتوبة هي اللي بتزقّ، والتانية على الأرض.',legSwing:'الرجل المكتوبة هي اللي بتتمرجح، والتانية على الأرض.',hipCars:'الرجل المكتوبة هي اللي بتلفّ، والتانية على الأرض.',kneeHold:'الرجل المكتوبة هي اللي على الأرض، والتانية ركبتها فوق.',hipFlexor:'الرجل المكتوبة هي اللي ركبتها على الأرض.',sidePlank:'الناحية المكتوبة هي اللي كوعها على الأرض.',pushExtend:'الرجل المكتوبة هي اللي بتزقّ.',splitHold:'الرجل المكتوبة هي اللي قدّام ثابتة على الأرض، والتانية ورا.',splitSquat:'الرجل المكتوبة هي اللي قدّام ثابتة على الأرض، والتانية ورا.',
  liftFront:'الرجل المكتوبة هي اللي بتترفع، والتانية على الأرض.',liftSide:'الرجل المكتوبة هي اللي بتترفع، والتانية على الأرض.',slowKick:'الرجل المكتوبة هي اللي بتركل، والتانية على الأرض.'};
 /* rows written in the database without a movement get theirs by key */
-const DRAWN={triceps:'ohTriceps',pushup:'pushUp',invrow:'invRow'};
+const DRAWN={triceps:'ohTriceps',pushup:'pushUp',invrow:'invRow','t.knee10':'kneeDrives',boxjump:'boxJump',slides:'slides',star:'slides',shotput:'shotPut',plank:'plankHard',ladder:'ladder','t.ladder':'ladder',pushpow:'pushPow',crawl:'bearCrawl',droppush:'dropPush',shpress:'shPress',fly:'cableFly',pushdown:'pushdown',calfpress:'calfPress',calfpress1:'calfPress',soleusdb:'seatedCalf',ballchest:'ballChest',strarm:'straightArm',biceps:'preacher',stir:'stirPot',bulg:'bulgarian',rollout:'ballRoll',decpush:'declinePush',pike:'pikePush',dips:'dips',slide:'slideCurl',bugball:'bugBall',pullup:'pullUp',ohcarry:'ohCarry'};
 const clear=i0=>{const it=!i0.move&&DRAWN[i0.k]?{...i0,move:DRAWN[i0.k]}:i0,n=NOTE[it.move];return{...it,...(n&&it.dose&&!/المكتوبة/.test(it.dose)&&it.rows.every(w=>/^(\S+ )?(يمين|شمال)( \d+)?$|^ال(يمين|شمال) /.test(w.l))?{dose:n+' '+it.dose}:{}),rows:it.rows.map(w=>{const s=SIDE[w.move||it.move||it.k];return s&&/^(يمين|شمال)( \d+)?$/.test(w.l)?{...w,l:s=='قدّام'?w.l.replace(/^(يمين|شمال)/,'ال$1 قدّام'):s+' '+w.l}:w})}};
 for(const d of Object.values(days))for(const r of d.rounds)r.items=r.items.map(clear);
 return{days,targets,locked,clear,first:'2026-12-29'}})();
