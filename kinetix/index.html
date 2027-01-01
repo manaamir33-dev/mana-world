@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KINETIX — Engineering the perfect flow</title>
+<meta name="claude:search" content="Corporate website for KINETIX, an Egyptian HVAC engineering contractor: concealed air conditioning, ductwork and ventilation. A dark, cinematic one-page site with a mosaic hero slider, sectors, services, selected projects, a featured project, process, warranty, a directory of 71 developments and a contact form. Visitors read about the company and send their drawings on WhatsApp or by email.">
+<meta name="description" content="KINETIX is an Egyptian HVAC engineering contractor for concealed air conditioning, ductwork and ventilation. Study first, then supply, installation and care.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:MontO;src:url(fonts/montserrat-black-outline.woff2) format("woff2");font-weight:900;font-display:swap}
+:root{--bg:#0E0F10;--sf:#151617;--sf2:#1C1D1F;--tx:#F2F2F0;--mu:rgba(242,242,240,.62);--ln:rgba(242,242,240,.14);--red:#C8232C;--deep:#7A1017;--lg:#ECECEA;--dk:#121314;--w:1320px;--gx:clamp(20px,5vw,72px);--cut:clamp(34px,5vw,84px)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:Montserrat,system-ui,sans-serif;font-weight:500;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:min(var(--w),100% - 2*var(--gx));margin-inline:auto;position:relative}
+.lab{font:600 12px/1 "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mu);display:inline-flex;gap:14px;align-items:center}
+.lab i{font-style:normal;color:var(--tx)}.lab i::before{content:"[ "}.lab i::after{content:" ]"}.light .lab i{color:var(--dk)}
+h2{font-weight:900;font-size:clamp(38px,6vw,82px);line-height:.95;letter-spacing:-.035em;text-transform:uppercase;margin-top:18px}
+.o{font-family:MontO,Montserrat,system-ui,sans-serif;color:transparent;-webkit-text-stroke:1.6px var(--tx)}.light .o{-webkit-text-stroke-color:var(--dk)}
+.nofo .o{color:var(--bg);-webkit-text-stroke-width:3px;paint-order:stroke fill}.nofo .light .o{color:var(--lg)}
+.sec{padding:clamp(80px,10vw,150px) 0;position:relative}.light{background:var(--lg);color:var(--dk)}.light .lab{color:rgba(18,19,20,.55)}
+.t{font-size:clamp(17px,1.3vw,20px);line-height:1.6;color:var(--mu);max-width:60ch}.light .t{color:rgba(18,19,20,.72)}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 28px;background:var(--red);color:#fff;font-weight:700;font-size:15px;letter-spacing:.02em;position:relative;overflow:hidden;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.btn::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.14);transform:translateX(-101%);transition:transform .45s cubic-bezier(.2,.7,.2,1)}.btn:hover::after{transform:none}
+.btn.g{background:transparent;border:1.5px solid rgba(242,242,240,.35)}.btn.g::after{background:rgba(242,242,240,.1)}.light .btn.g{border-color:rgba(18,19,20,.5);color:var(--dk)}.light .btn.g::after{background:rgba(18,19,20,.08)}
+.cutL{clip-path:polygon(0 var(--cut),100% 0,100% 100%,0 100%);margin-top:calc(-1*var(--cut));padding-top:calc(var(--cut) + clamp(70px,9vw,130px))}
+.cutR{clip-path:polygon(0 0,100% var(--cut),100% 100%,0 100%);margin-top:calc(-1*var(--cut));padding-top:calc(var(--cut) + clamp(70px,9vw,130px))}
+.nt{clip-path:polygon(0 0,calc(100% - 46px) 0,100% 46px,100% 100%,0 100%)}
+.ntb{clip-path:polygon(0 0,100% 0,100% 100%,46px 100%,0 calc(100% - 46px))}
+.gl{position:fixed;inset:0;pointer-events:none;z-index:1;background:linear-gradient(90deg,rgba(242,242,240,.045) 1px,transparent 1px) 0 0/calc(100%/6) 100%}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--red);z-index:70}
+.gs .rv{opacity:0;transform:translateY(34px)}.gs .wipe{clip-path:inset(0 100% 0 0)}.gs .ln{transform:scaleX(0);transform-origin:left}
+.ln{height:1px;background:var(--ln);display:block}.light .ln{background:rgba(18,19,20,.18)}
+@media(pointer:fine){body,a,button,.si,.cc,.sx{cursor:none}.cur{position:fixed;left:0;top:0;z-index:99;pointer-events:none;mix-blend-mode:difference}.cur i{position:absolute;width:7px;height:7px;background:#fff;border-radius:50%;transform:translate(-50%,-50%)}.cur b{position:absolute;width:38px;height:38px;border:1px solid rgba(255,255,255,.8);border-radius:50%;transform:translate(-50%,-50%);transition:width .35s,height .35s,background .35s}.cur.h b{width:70px;height:70px;background:rgba(255,255,255,.18);border-color:transparent}}
+@media(pointer:coarse){.cur{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="prog"></div><div class="gl" aria-hidden="true"></div><div class="cur" id="cur" aria-hidden="true"><i></i><b></b></div>
+
+<!-- ===== header ===== -->
+<style>
+.hd{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .4s,padding .4s;padding:24px 0}
+.hd.sc{background:rgba(14,15,16,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:12px 0;border-bottom:1px solid var(--ln)}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.lk{display:flex;align-items:center;gap:12px}.lk img{width:40px;height:40px}.lk svg{height:30px;width:auto;color:#fff}
+.nav{display:none;gap:34px;font-weight:600;font-size:13.5px;letter-spacing:.05em;text-transform:uppercase}.nav a{opacity:.72;transition:opacity .2s;position:relative;padding:6px 0}.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.7,.2,1)}.nav a:hover{opacity:1}.nav a:hover::after{transform:none}
+.hd .btn{min-height:44px;padding:0 18px;font-size:13px}
+.bg{display:flex;flex-direction:column;gap:5px;width:44px;height:44px;align-items:center;justify-content:center}.bg i{width:22px;height:2px;background:#fff;display:block;transition:transform .3s,opacity .3s}
+.mn{position:fixed;inset:0;background:var(--bg);z-index:49;display:flex;flex-direction:column;justify-content:center;padding:0 var(--gx);gap:8px;transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1)}.mn.on{transform:none}
+.mn a{font-weight:900;font-size:clamp(40px,11vw,64px);letter-spacing:-.03em;text-transform:uppercase;line-height:1.05;border-bottom:1px solid var(--ln);padding:14px 0;display:flex;gap:18px;align-items:baseline}.mn a small{font:600 12px "JetBrains Mono",monospace;color:var(--mu)}
+@media(min-width:900px){.nav{display:flex}.bg{display:none}}
+</style>
+<header class="hd" id="hd"><div class="wrap">
+<a class="lk" href="#top" aria-label="KINETIX home"><img src="img/emblem.png" alt=""><svg viewBox="10.6 19.4 686.6 118"><use href="#wm"/></svg></a>
+<nav class="nav"><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#process">Process</a><a href="#why">Why KINETIX</a><a href="#contact">Contact</a></nav>
+<div style="display:flex;gap:10px;align-items:center"><a class="btn" href="#contact" style="display:none" id="hcta">Send your drawings</a><button class="bg" id="bg" aria-label="Menu"><i></i><i></i><i></i></button></div>
+</div></header>
+<div class="mn" id="mn"><a href="#about"><small>01</small>About</a><a href="#services"><small>02</small>Services</a><a href="#projects"><small>03</small>Projects</a><a href="#process"><small>04</small>Process</a><a href="#why"><small>05</small>Why KINETIX</a><a href="#contact"><small>06</small>Contact</a></div>
+<svg width="0" height="0" style="position:absolute"><defs><g id="wm"><use href="img/name.svg#x"/></g></defs></svg>
+
+<!-- ===== hero: mosaic slider ===== -->
+<style>
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;padding-top:120px;background:#070808}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .sh{position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,15,16,.72),rgba(14,15,16,.25) 45%,rgba(14,15,16,0) 70%),linear-gradient(180deg,rgba(14,15,16,.5),rgba(14,15,16,0) 30%,rgba(14,15,16,.35) 70%,rgba(14,15,16,.85))}
+.hero>.wrap{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:44px;z-index:2}
+.hsl{display:grid}.hs{grid-area:1/1;visibility:hidden;pointer-events:none}.hs.on{visibility:visible;pointer-events:auto}
+.hs>*{opacity:0;transform:translateY(34px);transition:opacity .9s ease var(--d,0s),transform 1s cubic-bezier(.2,.7,.2,1) var(--d,0s)}.hs.on>*{opacity:1;transform:none}
+.hs>:nth-child(1){--d:.05s}.hs>:nth-child(2){--d:.18s}.hs>:nth-child(3){--d:.36s}
+.hs .lab{color:var(--red)}.hs .lab i{color:#fff}
+.h1{font-weight:900;font-size:clamp(44px,7.6vw,112px);line-height:.92;letter-spacing:-.045em;text-transform:uppercase;margin-top:20px}.h1 .o{display:block;-webkit-text-stroke-color:#fff}.nofo .h1 .o{color:rgba(14,15,16,.94)}
+.hsub{display:flex;align-items:flex-start;gap:18px;margin-top:26px;max-width:540px}.hsub i{flex:none;width:44px;height:2px;background:#fff;margin-top:14px}.hsub p{color:rgba(242,242,240,.85)}
+.hb{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:38px}
+.hcta{display:flex;flex-wrap:wrap;gap:12px}
+.hnav{display:flex;align-items:center;gap:22px}.cnt{font:600 14px/1 "JetBrains Mono",monospace;letter-spacing:.1em}.cnt small{color:var(--mu);font-size:12px}
+.bar{width:120px;height:2px;background:rgba(255,255,255,.22);overflow:hidden}.bar i{display:block;height:100%;background:var(--red);width:0}.bar.run i{transition:width 7s linear;width:100%}
+.arr{width:50px;height:50px;border:1px solid rgba(255,255,255,.38);display:grid;place-items:center;transition:background .3s,border-color .3s,transform .3s}.arr:hover{background:#fff;color:var(--bg);border-color:#fff}.arr svg{width:18px;height:18px}
+.scr{position:absolute;right:34px;bottom:190px;z-index:2;display:none;align-items:center;gap:14px;writing-mode:vertical-rl;font:600 11px "JetBrains Mono",monospace;letter-spacing:.3em;text-transform:uppercase;color:var(--mu)}.scr i{width:1px;height:56px;background:rgba(255,255,255,.4);display:block;position:relative;overflow:hidden}.scr i::after{content:"";position:absolute;left:0;top:-100%;width:100%;height:100%;background:#fff;animation:sc 2.2s cubic-bezier(.7,0,.2,1) infinite}@keyframes sc{to{top:100%}}
+.sect{position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.16);background:rgba(14,15,16,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.sect .wrap{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;width:100%}.sect .wrap::-webkit-scrollbar{display:none}
+.sx{flex:1 0 230px;scroll-snap-align:start;padding:24px 22px 26px;position:relative;overflow:hidden;border-left:1px solid rgba(255,255,255,.12);display:block}
+.sx::before{content:"";position:absolute;inset:0;background:var(--red);transform:translateY(101%);transition:transform .45s cubic-bezier(.2,.7,.2,1)}.sx:hover::before,.sx:focus-visible::before{transform:none}
+.sx>*{position:relative}.sx em{display:block;width:34px;height:2px;background:#fff;margin-bottom:18px;transition:width .5s cubic-bezier(.2,.7,.2,1)}.sx:hover em{width:100%}
+.sx b{display:block;font-weight:800;font-size:14px;letter-spacing:.03em;text-transform:uppercase;line-height:1.25}.sx span{display:block;font-size:12.5px;color:var(--mu);margin-top:8px;transition:color .3s}.sx:hover span{color:rgba(255,255,255,.88)}
+@media(min-width:900px){.scr{display:flex}.sect .wrap{width:min(var(--w),100% - 2*var(--gx));overflow:visible}.sx{flex:1 1 0}.sx:first-child{border-left:0}}
+@media(max-width:899px){.hero{padding-top:100px}.hero .sh{background:linear-gradient(90deg,rgba(14,15,16,.6),rgba(14,15,16,0) 80%),linear-gradient(180deg,rgba(14,15,16,.55),rgba(14,15,16,.05) 35%,rgba(14,15,16,.75) 75%,rgba(14,15,16,.9))}.sect{background:rgba(14,15,16,.85)}}
+</style>
+<section class="hero" id="top">
+<canvas id="mz" aria-hidden="true"></canvas><div class="sh"></div>
+<div class="wrap">
+<div class="hsl" id="hsl">
+<div class="hs on"><span class="lab"><i>01</i>HVAC engineering contractor · Cairo</span><h1 class="h1"><span class="o">Engineering</span>the air inside.</h1><div class="hsub"><i></i><p>Concealed air conditioning, ductwork and ventilation, studied before they are priced and tested before they are handed over.</p></div></div>
+<div class="hs"><span class="lab"><i>02</i>Concealed air conditioning</span><h1 class="h1"><span class="o">Hidden above</span>the ceiling.</h1><div class="hsub"><i></i><p>Ducted systems that cool through grilles only. The room stays clean, the noise stays low, and the plant is never seen.</p></div></div>
+<div class="hs"><span class="lab"><i>03</i>Ventilation and exhaust</span><h1 class="h1"><span class="o">Kitchens</span>that breathe.</h1><div class="hsub"><i></i><p>Extraction sized for what happens in the room: restaurant hoods, car parks, industrial fumes and fresh air.</p></div></div>
+</div>
+<div class="hb">
+<div class="hcta"><a class="btn mg" href="#contact">Send us your drawings</a><a class="btn g mg" href="https://wa.me/201000000000" target="_blank" rel="noopener">WhatsApp</a></div>
+<div class="hnav"><span class="cnt"><b id="cn">01</b> <small>/ 03</small></span><span class="bar" id="bar"><i></i></span><button class="arr mg" id="pv" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg></button><button class="arr mg" id="nx" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</div>
+</div>
+<div class="scr" aria-hidden="true">Scroll<i></i></div>
+<div class="sect" id="sect"><div class="wrap">
+<a class="sx" href="#projects"><em></em><b>Malls and retail</b><span>Concealed AC and kitchen extraction, tenant by tenant.</span></a>
+<a class="sx" href="#projects"><em></em><b>Offices and business districts</b><span>VRF and concealed systems, floor by floor.</span></a>
+<a class="sx" href="#projects"><em></em><b>Residential communities</b><span>Ducted units and exhaust to every apartment.</span></a>
+<a class="sx" href="#services"><em></em><b>Restaurants and kitchens</b><span>Hoods and extraction sized for the menu.</span></a>
+<a class="sx" href="#services"><em></em><b>Factories and warehouses</b><span>Ventilation, fume extraction and chilled water.</span></a>
+</div></div>
+</section>
+
+<!-- ===== marquee ===== -->
+<style>
+.mq{padding:34px 0;border-bottom:1px solid var(--ln);overflow:hidden;position:relative;z-index:2;background:var(--bg)}
+.mq .lab{text-align:center;display:flex;justify-content:center;margin-bottom:22px}
+.row{display:flex;gap:56px;width:max-content;animation:mv 60s linear infinite}.row.b{animation-direction:reverse;animation-duration:75s;margin-top:18px}
+.mq:hover .row{animation-play-state:paused}
+.row span{font-weight:800;font-size:clamp(18px,2vw,26px);letter-spacing:-.02em;white-space:nowrap;opacity:.55;display:flex;align-items:center;gap:56px}.row span::after{content:"";width:7px;height:7px;background:rgba(242,242,240,.35)}
+@keyframes mv{to{transform:translateX(-50%)}}
+</style>
+<section class="mq" aria-label="Developments served">
+<span class="lab">71 developments across Greater Cairo</span>
+<div class="row" id="r1"></div><div class="row b" id="r2"></div>
+</section>
+
+<!-- ===== about ===== -->
+<style>
+.ab{display:grid;gap:40px}
+.ab2{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--dk)}.ab2 img{width:100%;height:100%;object-fit:cover}.ab2 .mk{position:absolute;left:22px;top:22px;font:600 11px/1.7 "JetBrains Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:#fff}.ab2 .tk{position:absolute;right:22px;bottom:18px;font:600 11px "JetBrains Mono",monospace;color:rgba(255,255,255,.7);letter-spacing:.2em}
+.ab3{display:grid;gap:0;align-content:start}.ab3 div{padding:22px 0;border-top:1px solid rgba(18,19,20,.16)}.ab3 b{font-weight:900;font-size:clamp(38px,3.6vw,54px);letter-spacing:-.05em;line-height:.9;display:block}.ab3 span{font-size:13.5px;color:rgba(18,19,20,.62);display:block;margin-top:8px}.ab3 div:first-child b{color:var(--red)}
+.est{margin-top:40px;font:600 11px/1.8 "JetBrains Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:rgba(18,19,20,.5)}
+@media(min-width:900px){.ab{grid-template-columns:1.05fr .85fr .7fr;gap:56px;align-items:start}.ab2{aspect-ratio:3/4;margin-top:-40px}.ab3{padding-left:0}}
+</style>
+<section class="sec light cutL" id="about"><div class="wrap ab">
+<div class="rv"><span class="lab"><i>01</i>About</span><h2>More than<br><span class="o">installation.</span></h2><p class="t" style="margin-top:26px">An Egyptian engineering contractor for concealed air conditioning, ductwork and ventilation. We study the building before we price anything, build to the drawing, test every network and stay responsible for the system after handover.</p><div style="margin-top:30px"><a class="btn g mg" href="#why">What stands behind the work</a></div><div class="est">Study · Supply · Install · Test · Care</div></div>
+<div class="ab2 wipe nt px"><img src="img/door_p.jpg" alt="KINETIX engineer leaving a site after handover" loading="lazy"><span class="mk">People<br>Systems<br>Buildings</span><span class="tk">[ 02 ]</span></div>
+<div class="ab3 rv"><div><b data-n="11000" data-s="+">0</b><span>installations delivered</span></div><div><b data-n="12" data-s="+">0</b><span>years in the field</span></div><div><b data-n="71">0</b><span>developments served</span></div><div><b data-n="10" data-s=" yrs">0</b><span>workmanship warranty on ductwork and installation</span></div></div>
+</div></section>
+
+<!-- ===== services ===== -->
+<style>
+.sv{display:grid;gap:40px;margin-top:56px}
+.sl{display:grid}
+.si{border-top:1px solid var(--ln);padding:22px 0;display:grid;grid-template-columns:56px 1fr 32px;align-items:start;gap:16px;cursor:pointer;transition:padding .3s}
+.si .n{font:600 13px/1 "JetBrains Mono",monospace;color:var(--mu);padding-top:8px}
+.si h3{font-weight:800;font-size:clamp(20px,2.2vw,30px);letter-spacing:-.02em;line-height:1.15;transition:transform .4s cubic-bezier(.2,.7,.2,1)}.si:hover h3{transform:translateX(8px)}
+.si p{color:var(--mu);margin-top:10px;font-size:16px;max-height:0;overflow:hidden;opacity:0;transition:max-height .5s cubic-bezier(.2,.7,.2,1),opacity .4s,margin .4s;margin-top:0}
+.si.on p{max-height:240px;opacity:1;margin-top:10px}
+.si .mi{display:none}
+@media(max-width:899px){.si .mi{display:block;max-height:0;overflow:hidden;opacity:0;transition:max-height .6s cubic-bezier(.2,.7,.2,1),opacity .5s,margin .4s}.si.on .mi{max-height:260px;opacity:1;margin-top:16px}.si .mi img{width:100%;aspect-ratio:3/2;object-fit:cover}.sp{display:none}}
+.si .pl{width:32px;height:32px;border:1px solid var(--ln);display:grid;place-items:center;position:relative;transition:transform .4s,background .3s}.si .pl::before,.si .pl::after{content:"";position:absolute;background:#fff;width:12px;height:1.5px}.si .pl::after{transform:rotate(90deg);transition:transform .4s}.si.on .pl{background:var(--red);border-color:var(--red)}.si.on .pl::after{transform:rotate(0)}
+.sp{position:relative;min-height:320px;overflow:hidden;background:var(--sf)}
+.sp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .9s,transform 1.4s cubic-bezier(.2,.7,.2,1),clip-path 1s cubic-bezier(.2,.7,.2,1);clip-path:inset(0 0 0 100%)}.sp img.on{opacity:1;transform:none;clip-path:inset(0)}
+.sp .cap{position:absolute;left:24px;right:24px;bottom:22px;background:rgba(14,15,16,.8);backdrop-filter:blur(8px);padding:18px 20px;border-left:3px solid #fff}
+.sp .cap b{display:block;font-weight:800;font-size:18px}.sp .ix{position:absolute;right:22px;top:20px;font:600 12px "JetBrains Mono",monospace;letter-spacing:.2em;color:#fff}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.tags i{font:500 12px/1 "JetBrains Mono",monospace;border:1px solid var(--ln);padding:8px 10px;font-style:normal;letter-spacing:.04em}
+@media(min-width:900px){.sv{grid-template-columns:1.05fr .95fr;gap:72px;align-items:start}.sp{position:sticky;top:110px;min-height:580px}}
+</style>
+<section class="sec" id="services"><div class="wrap">
+<div class="rv"><span class="lab"><i>02</i>Services</span><h2>One partner,<br><span class="o">seven services.</span></h2><p class="t" style="margin-top:22px">Design leads. Supply, installation and care follow it, from the same team and under the same programme.</p></div>
+<div class="sv">
+<div class="sl" id="sl"></div>
+<div class="sp rv nt" id="sp"><span class="ix" id="spx">01 / 07</span><div class="cap"><b id="spb"></b><div class="tags" id="spt"></div></div></div>
+</div>
+</div></section>
+
+<!-- ===== projects ===== -->
+<style>
+.fp{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:40px}.fp div{border-top:1px solid var(--ln);padding-top:16px}.fp b{font-weight:900;font-size:clamp(34px,4vw,56px);letter-spacing:-.05em;line-height:.9;display:block}.fp b.r{color:var(--red)}.fp span{font-size:13px;color:var(--mu);display:block;margin-top:8px}
+.cs{display:grid;gap:14px;margin-top:56px}
+.cc{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--sf);display:block;cursor:pointer}
+.cc img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .8s;filter:brightness(.72)}.cc:hover img,.cc.on img{transform:scale(1.06);filter:brightness(1)}
+.cc .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,15,16,0) 35%,rgba(14,15,16,.92))}
+.cc .ix{position:absolute;left:22px;top:20px;font:600 12px "JetBrains Mono",monospace;letter-spacing:.2em;color:#fff}
+.cc .go{position:absolute;right:20px;top:18px;width:46px;height:46px;border:1px solid rgba(255,255,255,.5);border-radius:50%;display:grid;place-items:center;transition:background .3s,transform .5s cubic-bezier(.2,.7,.2,1)}.cc:hover .go,.cc.on .go{background:#fff;color:var(--bg);transform:rotate(45deg)}.cc .go svg{width:16px;height:16px}
+.cc .tx{position:absolute;left:22px;right:22px;bottom:20px;transform:translateY(6px);transition:transform .6s cubic-bezier(.2,.7,.2,1)}.cc:hover .tx,.cc.on .tx{transform:none}.cc .tx b{display:block;font-weight:900;font-size:clamp(22px,2.4vw,34px);letter-spacing:-.03em;line-height:1;text-transform:uppercase}.cc .tx span{color:var(--mu);font-size:13px;display:block;margin-top:8px}
+.cc .sc{margin-top:12px;display:grid;gap:6px;max-height:0;opacity:0;overflow:hidden;transition:max-height .6s,opacity .5s}.cc:hover .sc,.cc.on .sc{max-height:200px;opacity:1}.cc .sc i{font-style:normal;font-size:13px;display:flex;gap:10px;align-items:center}.cc .sc i::before{content:"";width:7px;height:7px;background:#fff;flex:none}.cc .sc a{font-weight:700;font-size:13px;color:#fff;margin-top:6px;display:inline-flex;gap:8px;align-items:center;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:2px}
+@media(min-width:900px){.fp{grid-template-columns:repeat(5,1fr)}.cs{grid-template-columns:repeat(2,1fr);padding-bottom:56px}.cs .cc:nth-child(even){margin-top:56px}}
+</style>
+<section class="sec" id="projects" style="background:var(--sf)"><div class="wrap">
+<div class="rv"><span class="lab"><i>03</i>Projects</span><h2>71 developments,<br><span class="o">Greater Cairo.</span></h2><p class="t" style="margin-top:22px">Malls, business districts and residential communities, delivered inside the developer’s programme.</p></div>
+<div class="fp rv" id="fp"></div>
+<div class="rv" style="margin-top:72px"><span class="lab"><i>04</i>Selected projects</span></div>
+<div class="cs" id="cs"></div>
+</div></section>
+
+<!-- ===== featured ===== -->
+<style>
+.ftd{position:relative;display:grid;background:var(--bg);overflow:hidden}
+.fph{position:relative;min-height:380px;overflow:hidden}.fph img{position:absolute;inset:-10% 0;width:100%;height:120%;object-fit:cover}.fph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,15,16,.1),rgba(14,15,16,.55))}
+.fph .mk{position:absolute;left:var(--gx);top:34px;font:600 11px/1.7 "JetBrains Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:#fff;z-index:1}
+.ftx{position:relative;padding:clamp(56px,7vw,100px) var(--gx) 0;display:grid;align-content:start}
+.ftx h2{font-size:clamp(32px,4.2vw,58px)}
+.ftx .sc{margin-top:26px;display:grid;gap:8px}.ftx .sc i{font-style:normal;font-size:15px;color:var(--mu);display:flex;gap:12px;align-items:center}.ftx .sc i::before{content:"";width:7px;height:7px;background:#fff;flex:none}
+.rcta{margin:56px calc(-1*var(--gx)) 0;background:var(--red);color:#fff;padding:36px var(--gx) calc(40px + var(--cut)/2);display:flex;justify-content:space-between;align-items:flex-end;gap:20px;font-weight:900;font-size:clamp(24px,2.6vw,38px);line-height:1;letter-spacing:-.03em;text-transform:uppercase;position:relative;overflow:hidden}
+.rcta::before{content:"";position:absolute;inset:0;background:#fff;transform:translateY(101%);transition:transform .5s cubic-bezier(.2,.7,.2,1)}.rcta:hover::before{transform:none}.rcta:hover{color:var(--red)}.rcta>*{position:relative}.rcta svg{width:42px;height:42px;flex:none;transition:transform .5s}.rcta:hover svg{transform:translate(6px,-6px)}
+@media(min-width:900px){.ftd{grid-template-columns:1.1fr .9fr}.fph{min-height:680px;clip-path:polygon(0 0,100% 0,calc(100% - 110px) 100%,0 100%)}.ftx{padding:clamp(56px,7vw,100px) var(--gx) 0 0}.rcta{margin:56px calc(-1*var(--gx)) 0 -130px;padding-left:150px;clip-path:polygon(70px 0,100% 0,100% 100%,0 100%)}}
+</style>
+<section class="ftd" aria-label="Featured project">
+<div class="fph px"><img src="img/feat.jpg" alt="Cairo Festival City Mall atrium" loading="lazy"><span class="mk">Real buildings.<br>Running systems.</span></div>
+<div class="ftx"><div class="rv"><span class="lab"><i>05</i>Featured project</span><h2>Cairo Festival<br>City Mall</h2><p class="t" style="margin-top:22px">A retail destination in New Cairo. Concealed systems for the tenants, extraction for the food outlets and ventilation for everything the visitor never sees.</p><div class="sc"><i>Concealed air conditioning for retail units</i><i>Kitchen extraction for the F&amp;B outlets</i><i>Ventilation for back-of-house and service areas</i></div></div>
+<a class="rcta" href="#contact"><span>Send us<br>your drawings</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 18L18 6M8 6h10v10"/></svg></a></div>
+</section>
+
+<!-- ===== process ===== -->
+<style>
+.rail{margin-top:60px;height:2px;background:rgba(18,19,20,.14);position:relative}.rail i{position:absolute;left:0;top:0;height:100%;width:0;background:var(--dk)}
+.ps{display:grid;gap:0}
+.st{display:grid;grid-template-columns:48px 1fr;gap:20px;padding:26px 0;border-top:1px solid rgba(18,19,20,.14);position:relative}
+.st .d{width:14px;height:14px;background:#fff;border:3px solid rgba(18,19,20,.3);margin-top:8px}
+.st b{font-weight:800;font-size:clamp(20px,2vw,26px);letter-spacing:-.02em;display:block}.st p{color:rgba(18,19,20,.7);margin-top:8px;max-width:52ch}
+.st .n{font:600 12px/1 "JetBrains Mono",monospace;color:rgba(18,19,20,.55);letter-spacing:.14em;margin-bottom:10px;display:block}
+@media(min-width:900px){.ps{grid-template-columns:repeat(3,1fr);gap:0 40px}.st{border-top:2px solid rgba(18,19,20,.14);grid-template-columns:1fr;padding-top:34px}.st .d{position:absolute;top:-8px;left:0}.ps .st:nth-child(-n+3){border-top-color:transparent}}
+.note{margin-top:46px;padding:26px 30px;background:#fff;display:grid;gap:8px;max-width:820px}.note b{font-weight:800}
+</style>
+<section class="sec light cutR" id="process"><div class="wrap">
+<div class="rv"><span class="lab"><i>06</i>How we work</span><h2>Six steps,<br><span class="o">first call to handover.</span></h2></div>
+<div class="rail" id="rail"><i></i></div>
+<div class="ps" id="ps"></div>
+<div class="note rv ntb"><b>The survey is never a formality.</b><span style="color:rgba(18,19,20,.7)">Its depth is set by what the building needs: a restaurant kitchen, a residential tower and a factory are three different studies.</span></div>
+</div></section>
+
+<!-- ===== why / warranty / equipment ===== -->
+<style>
+.wy{display:grid;gap:18px;margin-top:56px}
+.wc{background:var(--sf);padding:34px 30px 38px;border-top:3px solid rgba(242,242,240,.28);position:relative;overflow:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1)}.wc:hover{transform:translateY(-6px)}
+.wc .n{font:600 12px/1 "JetBrains Mono",monospace;color:var(--mu);letter-spacing:.14em}.wc b{display:block;font-weight:800;font-size:clamp(22px,2.2vw,30px);letter-spacing:-.02em;margin-top:34px;line-height:1.1}.wc p{color:var(--mu);margin-top:12px;font-size:16px}
+.wr{display:grid;gap:18px;margin-top:72px}
+.wb{background:#fff;color:var(--dk);padding:30px 30px 34px}.wb .lab{color:rgba(18,19,20,.55)}.wb b{display:block;font-weight:900;font-size:clamp(34px,3.6vw,50px);letter-spacing:-.045em;line-height:.9;color:var(--dk);margin-top:14px}.wb p{color:rgba(18,19,20,.7);margin-top:12px;font-size:15px}
+.eq{margin-top:72px;display:grid;gap:18px}.eqi{border-top:1px solid var(--ln);padding:22px 0;display:grid;grid-template-columns:1fr;gap:8px}.eqi b{font-weight:800;font-size:20px}.eqi p{color:var(--mu);font-size:16px}
+@media(min-width:900px){.wy{grid-template-columns:repeat(3,1fr)}.wr{grid-template-columns:repeat(3,1fr)}.eqi{grid-template-columns:320px 1fr;gap:40px}}
+</style>
+<section class="sec" id="why"><div class="wrap">
+<div class="rv"><span class="lab"><i>07</i>Why KINETIX</span><h2>What stands<br><span class="o">behind the work.</span></h2></div>
+<div class="wy">
+<div class="wc rv nt"><span class="n">01</span><b>The study comes first</b><p>No price and no product before the calculations. It is the reason our systems still work years later.</p></div>
+<div class="wc rv nt"><span class="n">02</span><b>Experience</b><p>Concealed systems, ductwork and ventilation in Greater Cairo’s developments for twelve years, in buildings still running on the first installation.</p></div>
+<div class="wc rv nt"><span class="n">03</span><b>On time, without compromise</b><p>We commit to the dates we agree, and we do not buy speed with quality.</p></div>
+</div>
+<div class="rv" style="margin-top:80px"><span class="lab"><i>08</i>Warranty</span><h2 style="font-size:clamp(30px,4vw,54px)">In writing, for years.</h2></div>
+<div class="wr">
+<div class="wb rv"><span class="lab">Air conditioning units</span><b>1–5 years</b><p>Five years on Carrier. By brand and model for others.</p></div>
+<div class="wb rv"><span class="lab">Exhaust fans</span><b>1–3 years</b><p>By manufacturer and model.</p></div>
+<div class="wb rv"><span class="lab">Ductwork and installation</span><b>5–10 years</b><p>Our workmanship, stated in the contract.</p></div>
+</div>
+<div class="eq">
+<div class="rv"><span class="lab"><i>09</i>Equipment</span><p class="t" style="margin-top:14px">We are not tied to one manufacturer. Equipment is selected per project from brands we have installed and serviced for years, and every selection is written into the offer.</p></div>
+<div class="eqi rv"><b>Air conditioning</b><p>Carrier, Midea, LG and Sharp units, selected by capacity, efficiency and the project budget.</p></div>
+<div class="eqi rv"><b>Ventilation</b><p>Fans and blowers from German, Spanish, Turkish and Chinese manufacturers, matched to the duty point of each system.</p></div>
+<div class="eqi rv"><b>Ductwork and insulation</b><p>Galvanised steel, pre-insulated panels and insulation materials to the specification of each project.</p></div>
+<div class="eqi rv"><b>Controls</b><p>Thermostats, zone controllers and building management integration as the project requires.</p></div>
+</div>
+</div></section>
+
+<!-- ===== directory ===== -->
+<style>
+.dir{margin-top:56px;display:grid;gap:10px}
+.dg{border-top:1px solid var(--ln)}
+.dg button{width:100%;display:flex;justify-content:space-between;align-items:center;padding:18px 0;text-align:left}.dg button b{font-weight:800;font-size:18px;display:flex;gap:14px;align-items:baseline}.dg button b em{font-style:normal;color:var(--tx);font-weight:900;font-size:26px;letter-spacing:-.04em}
+.dg ul{list-style:none;display:grid;gap:0;max-height:0;overflow:hidden;transition:max-height .6s cubic-bezier(.2,.7,.2,1)}.dg.on ul{max-height:900px}
+.dg li{padding:10px 0;border-top:1px solid rgba(242,242,240,.07);color:var(--mu);font-size:15px}
+.dg .ar{width:28px;height:28px;border:1px solid var(--ln);display:grid;place-items:center;transition:transform .4s}.dg.on .ar{transform:rotate(45deg);background:var(--red);border-color:var(--red)}.dg .ar::before{content:"+";font-weight:600}
+.dall{margin-top:36px;display:none}
+@media(min-width:900px){.dir{grid-template-columns:repeat(5,1fr);gap:28px}.dg button{pointer-events:none;cursor:default}.dg .ar{display:none}.dg ul{max-height:none}.dir.fold li:nth-child(n+7){display:none}.dall{display:inline-flex}.dall.hide{display:none}}
+</style>
+<section class="sec" id="directory" style="background:var(--sf);border-top:1px solid var(--ln)"><div class="wrap">
+<div class="rv"><span class="lab"><i>10</i>Directory</span><h2 style="font-size:clamp(30px,4vw,54px)">Every development, one index.</h2><p class="t" style="margin-top:18px">The 71 developments where KINETIX systems are installed, by area.</p></div>
+<div class="dir fold" id="dir"></div>
+<button class="btn g dall mg" id="dall" type="button">Show all 71</button>
+</div></section>
+
+<!-- ===== chairman ===== -->
+<style>
+.qb{position:relative;overflow:hidden;background:var(--bg)}
+.qb .ph{position:absolute;right:0;top:0;bottom:0;width:48%;overflow:hidden;display:none}.qb .ph img{position:absolute;inset:-10% 0;width:100%;height:120%;object-fit:cover;opacity:.5}.qb .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg),rgba(14,15,16,.2) 40%,rgba(14,15,16,0))}
+.q{font-weight:900;font-size:clamp(28px,4.4vw,60px);line-height:1;letter-spacing:-.035em;text-transform:uppercase;max-width:18ch}.q .o{-webkit-text-stroke-color:#fff}.nofo .q .o{color:rgba(14,15,16,.9)}
+.qs{margin-top:34px;display:grid;gap:26px;max-width:880px}.qs p{color:var(--mu);font-size:17px}
+.who{margin-top:34px;display:inline-block;background:#fff;color:var(--dk);padding:18px 24px}.who b{display:block;font-weight:800}.who span{font-size:13px;color:rgba(18,19,20,.6)}
+@media(min-width:900px){.qb .ph{display:block;clip-path:polygon(90px 0,100% 0,100% 100%,0 100%)}.qs{grid-template-columns:1fr 1fr;max-width:640px}}
+</style>
+<section class="sec qb"><div class="ph px"><img src="img/plan.jpg" alt="" loading="lazy"></div><div class="wrap">
+<div class="rv"><span class="lab"><i>11</i>A word from the chairman</span><p class="q" style="margin-top:20px">The most important system in a building <span class="o">is the one nobody sees.</span></p></div>
+<div class="qs rv"><p>A good system is studied properly, sized correctly and installed with care. Everything else follows from that, and nothing replaces it.</p><p>Our responsibility does not end at handover. It runs for the life of the installation, and every contract we sign is written around that.</p></div>
+<div class="who rv"><b>[Chairman name]</b><span>Chairman, KINETIX</span></div>
+</div></section>
+
+<!-- ===== contact ===== -->
+<style>
+.ct{display:grid;gap:40px;margin-top:48px}
+.fm{display:grid;gap:14px}.fm label{display:grid;gap:8px;font-size:13px;color:rgba(18,19,20,.65);font-weight:600}
+.fm input,.fm textarea{width:100%;background:#fff;border:1px solid rgba(18,19,20,.18);padding:14px 16px;font:inherit;font-size:16px;color:var(--dk);min-height:52px;transition:border-color .2s}.fm input:focus,.fm textarea:focus{outline:2px solid var(--red);outline-offset:0;border-color:var(--red)}
+.fm textarea{min-height:130px;resize:vertical}
+.fm .file{border:1.5px dashed rgba(18,19,20,.3);padding:22px 16px;text-align:center;font-size:14px;color:rgba(18,19,20,.65);cursor:pointer;background:#fff}
+.ok{display:none;background:var(--dk);color:#fff;padding:22px 24px;margin-top:8px}.ok b{display:block;font-weight:800;margin-bottom:6px}
+.fm .er{display:none;font-size:13px;color:var(--red);font-weight:600}.fm label.bad .er{display:block}.fm label.bad input{border-color:var(--red)}
+.ci{display:grid;gap:22px;align-content:start}.ci div{border-top:1px solid rgba(18,19,20,.14);padding-top:14px}.ci .lab{color:rgba(18,19,20,.55)}.ci b{display:block;font-weight:700;font-size:20px;margin-top:8px}
+@media(min-width:900px){.ct{grid-template-columns:1.1fr .9fr;gap:72px}.fm .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
+</style>
+<section class="sec light cutL" id="contact"><div class="wrap">
+<div class="rv"><span class="lab"><i>12</i>Contact</span><h2>Send us<br><span class="o">your drawings.</span></h2><p class="t" style="margin-top:22px">Our engineers come back with a technical opinion, at any stage of the project.</p></div>
+<div class="ct">
+<form class="fm rv" id="fm" novalidate>
+<div class="two"><label>Name<input id="f_name" name="name" autocomplete="name" required><span class="er">Please add your name.</span></label><label>Company<input id="f_co" name="company" autocomplete="organization"></label></div>
+<div class="two"><label>Phone<input id="f_ph" name="phone" type="tel" inputmode="tel" autocomplete="tel" required><span class="er">Please add a phone number we can reach.</span></label><label>Email<input id="f_em" name="email" type="email" autocomplete="email"></label></div>
+<label>Project<textarea id="f_msg" name="message" placeholder="Building type, location, stage, and what you need from us"></textarea></label>
+<label class="file" for="f_file">Attach drawings or a BOQ (PDF, DWG, images)<input id="f_file" type="file" multiple accept=".pdf,.dwg,.dxf,.jpg,.jpeg,.png" style="display:none"></label>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px"><button class="btn mg" type="submit" data-via="wa">Send on WhatsApp</button><button class="btn g mg" type="submit" data-via="mail">Send by email</button></div>
+<p style="font-size:13px;color:rgba(18,19,20,.6);margin-top:4px">Your request opens in WhatsApp or your mail app with the details filled in. Attach the drawings there.</p>
+<div class="ok" id="ok"><b>Opening your request.</b>If nothing opened, write to us directly using the details on the right.</div>
+</form>
+<div class="ci rv">
+<div><span class="lab">WhatsApp and phone</span><b>+20 100 000 0000</b></div>
+<div><span class="lab">Email</span><b>info@yourdomain.com</b></div>
+<div><span class="lab">Head office</span><b>Street, district, Cairo</b></div>
+<div><span class="lab">Working hours</span><b>Sunday to Thursday, 9:00 to 18:00</b></div>
+</div>
+</div>
+</div></section>
+
+<!-- ===== footer ===== -->
+<style>
+.ft{padding:70px 0 110px;border-top:1px solid var(--ln);overflow:hidden}
+.big{width:100%;height:auto;display:block;color:#fff}.big .st{fill:none;stroke:#fff;stroke-width:1.4}
+.fr{display:grid;gap:22px;margin-top:40px;padding-top:28px;border-top:1px solid var(--ln)}.fr small{color:var(--mu);font-size:12px;font-family:"JetBrains Mono",monospace;letter-spacing:.06em}
+.fr nav{display:flex;flex-wrap:wrap;gap:22px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}.fr nav a{opacity:.7}.fr nav a:hover{opacity:1}
+.wa{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 10px 30px rgba(200,35,44,.45);transition:transform .25s}.wa:hover{transform:scale(1.06)}
+@media(min-width:900px){.ft{padding-bottom:70px}.fr{grid-template-columns:auto 1fr auto;align-items:center}}
+</style>
+<footer class="ft"><div class="wrap">
+<svg class="big" id="big" viewBox="10.6 19.4 686.6 118" aria-hidden="true"></svg>
+<div class="fr"><small>Engineering the perfect flow</small><nav><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#process">Process</a><a href="#why">Why KINETIX</a><a href="#contact">Contact</a></nav><small>© 2027 KINETIX · Cairo, Egypt</small></div>
+</div></footer>
+<a class="wa" href="https://wa.me/201000000000" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.2 15.3l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8zm-3 4.4c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.2 5 4.4 2.5 1 3 .8 3.5.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3l-2-1c-.3-.1-.5-.2-.7.2l-.9 1.1c-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5.3-.5v-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6z"/></svg></a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+(()=>{
+// ---- data
+const SV=[['Design and consultancy','Load calculations, airflow studies and a technical opinion before anything is priced. When a consultant’s design exists, we build from it and review it with our own engineers.','img/plan.jpg',['Load calculations','Duct sizing','Drawing review','Value engineering']],
+['Concealed air conditioning','Ducted systems that sit above the ceiling and cool through grilles only. The room stays clean, the noise stays low.','img/ceiling.jpg',['Ducted units','Supply and return','Controls','Balancing']],
+['Ductwork','Fabricated to the study, installed to the drawing, insulated where it matters and leak tested before anyone sees a grille.','img/family.jpg',['Galvanised steel','Pre-insulated','Dampers','Leak testing']],
+['Ventilation and exhaust','Fresh air in. Heat, steam, fumes and smoke out, sized for the space and what happens in it.','img/chef.jpg',['Kitchen extraction','Car park exhaust','Industrial fume','Fresh air']],
+['VRF systems','Many zones, one outdoor plant. Each space on its own schedule, and the system only works as hard as the building needs.','img/mall.jpg',['Outdoor and indoor units','Refrigerant piping','Zone controls','BMS integration']],
+['Chillers and chilled water','Central plant, piping and the air side for the largest facilities, commissioned as one system.','img/factory.jpg',['Chillers and pumps','Chilled water piping','AHUs and FCUs','Commissioning']],
+['Maintenance and support','Annual contracts that keep the system at the efficiency it was designed for, and a team on call at any hour.','img/door.jpg',['Annual contracts','Emergency response','Upgrades','Spare parts']]];
+const ST=[['Site survey','Scope set by the project size, activity and stage.'],['Study and proposal','Calculations, selection and a priced technical offer.'],['Contract','Scope, programme and warranty agreed in writing.'],['Execution','Fabrication and installation to the approved drawings.'],['Testing and commissioning','Every network tested and balanced.'],['Handover','Documentation, training and the warranty start.']];
+const CS=[['Cairo Festival City Mall','New Cairo · Retail destination','img/lm1.jpg',['Concealed AC for retail units','Kitchen extraction for the F&B outlets','Ventilation for back-of-house areas']],['Arkan Plaza','Sheikh Zayed · Open-air mixed use','img/lm2.jpg',['Concealed units for offices and clinics','Exhaust for the restaurant row','Ductwork to each tenant’s fit-out']],['One Ninety','New Cairo · Business and retail district','img/lm3.jpg',['VRF for the office floors','Concealed units for the retail strip','Fresh air and exhaust for the district']],['Hyde Park','New Cairo · Residential community','img/lm4.jpg',['Concealed AC for apartments and villas','Kitchen and bathroom exhaust to every unit','Delivered in phases with the developer’s programme']]];
+const DIR={'Commercial':['Arkan Plaza','Cairo Festival City Mall','Point 90 Mall','Downtown Katameya','Galleria 40','Palm Hills Walk','Eastown Commercial Area','U Venues','One Ninety','The Courtyard','Waterway 1 and 2','City Walk','Open Air Mall'],
+'New Cairo':['Hyde Park','City Gate','Marasem','Stone Residence','Fifth Square','Galleria Moon Valley','Lake View Residence','Lake View Compound','Palm Hills New Cairo','Zed East','Sarai','Taj City','Square Compound','Eastown Residences','Promenade','East Park Compound','El Nakheel','Diar Plaza Compound'],
+'New Administrative Capital':['Il Bosco','R7 Residential District','R8 Residential District','Capital Heights 1','Capital Heights 2','City of Odyssia','De Joya 1','De Joya 2','De Joya 3','Serrano','Entrada'],
+'6th of October and Sheikh Zayed':['O West','Palm Hills October','Badya','Sun Capital','Grand Heights','Mountain View iCity','Zayed Heights','Allegria Residences','Cairo Gate','Mountain View Chillout Park','Dreamland Extensions','October Plaza','Jedar','Kenzy October'],
+'Madinaty, El Shorouk and El Obour':['Madinaty','El Rehab','Taj Sultan','El Borouj','El Borouj Al Patio','Wasel El Shorouk','Maadi View','Dar Misr','Amorada Park View','Rawdat El Obour','Gardenia City','Garden Home','Green 5','Ashgar Darna','Ashgar Heights']};
+const $=s=>document.querySelector(s),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// ---- marquee
+const all=Object.values(DIR).flat(),half=Math.ceil(all.length/2);
+const mk=(list)=>list.map(n=>`<span>${n}</span>`).join('')+list.map(n=>`<span aria-hidden="true">${n}</span>`).join('');
+$('#r1').innerHTML=mk(all.slice(0,half));$('#r2').innerHTML=mk(all.slice(half));
+// ---- services
+const sl=$('#sl'),sp=$('#sp');
+SV.forEach((s,i)=>{sl.insertAdjacentHTML('beforeend',`<div class="si rv" data-i="${i}" role="button" tabindex="0" aria-expanded="false"><span class="n">0${i+1}</span><div><h3>${s[0]}</h3><p>${s[1]}</p><div class="mi"><img src="${s[2].replace('.jpg','_m.jpg')}" alt="" loading="lazy"></div></div><span class="pl" aria-hidden="true"></span></div>`);sp.insertAdjacentHTML('afterbegin',`<img src="${s[2]}" alt="${s[0]}" loading="lazy">`)});
+const imgs=[...sp.querySelectorAll('img')].reverse();
+function pick(i){document.querySelectorAll('.si').forEach(e=>{const on=+e.dataset.i===i;e.classList.toggle('on',on);e.setAttribute('aria-expanded',on)});imgs.forEach((im,k)=>im.classList.toggle('on',k===i));$('#spb').textContent=SV[i][0];$('#spx').textContent=`0${i+1} / 07`;$('#spt').innerHTML=SV[i][3].map(t=>`<i>${t}</i>`).join('')}
+sl.addEventListener('click',e=>{const it=e.target.closest('.si');if(it)pick(+it.dataset.i)});sl.addEventListener('keydown',e=>{const it=e.target.closest('.si');if(it&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+it.dataset.i)}});pick(0);
+// ---- process
+$('#ps').innerHTML=ST.map((s,i)=>`<div class="st rv"><span class="d"></span><div><span class="n">STEP 0${i+1}</span><b>${s[0]}</b><p>${s[1]}</p></div></div>`).join('');
+// ---- projects + directory
+$('#fp').innerHTML=Object.entries(DIR).map(([k,v],i)=>`<div><b${i?'':' class="r"'}>${v.length}</b><span>${k}</span></div>`).join('');
+$('#cs').innerHTML=CS.map((c,i)=>`<article class="cc rv" tabindex="0"><img src="${c[2]}" alt="${c[0]}" loading="lazy"><div class="ov"></div><span class="ix">0${i+1}</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 18L18 6M8 6h10v10"/></svg></span><div class="tx"><b>${c[0]}</b><span>${c[1]}</span><div class="sc">${c[3].map(x=>`<i>${x}</i>`).join('')}<a href="#contact">Discuss a similar project →</a></div></div></article>`).join('');
+document.querySelectorAll('.cc').forEach(c=>c.addEventListener('click',e=>{if(e.target.closest('a'))return;document.querySelectorAll('.cc').forEach(x=>x!==c&&x.classList.remove('on'));c.classList.toggle('on')}));
+$('#dir').innerHTML=Object.entries(DIR).map(([k,v])=>`<div class="dg rv"><button type="button"><b><em>${v.length}</em>${k}</b><span class="ar"></span></button><ul>${v.map(n=>`<li>${n}</li>`).join('')}</ul></div>`).join('');
+document.querySelectorAll('.dg button').forEach(b=>b.addEventListener('click',()=>b.parentElement.classList.toggle('on')));
+const mq9=matchMedia('(min-width:900px)'),dtab=()=>document.querySelectorAll('.dg button').forEach(b=>b.tabIndex=mq9.matches?-1:0);dtab();mq9.addEventListener('change',dtab);
+$('#dall').addEventListener('click',()=>{$('#dir').classList.remove('fold');$('#dall').classList.add('hide');if(window.ScrollTrigger)ScrollTrigger.refresh()});
+// ---- counters
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const b=e.target,n=+b.dataset.n,s=b.dataset.s||'';const t0=performance.now(),d=RM?1:1600;(function f(t){const p=Math.min(1,(t-t0)/d),v=Math.round(n*(1-Math.pow(1-p,3)));b.textContent=v.toLocaleString('en-US')+(p===1?s:'');if(p<1)requestAnimationFrame(f)})(t0);co.unobserve(b)}),{threshold:.5});
+document.querySelectorAll('[data-n]').forEach(b=>co.observe(b));
+// ---- header, menu, progress
+const hd=$('#hd'),hcta=$('#hcta'),prog=$('#prog');
+function onScroll(){const y=scrollY;hd.classList.toggle('sc',y>40);hcta.style.display=(y>innerHeight*.6&&innerWidth>=900)?'inline-flex':'none';prog.style.width=(y/Math.max(1,document.documentElement.scrollHeight-innerHeight)*100)+'%'}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const mn=$('#mn'),bg=$('#bg');bg.addEventListener('click',()=>{mn.classList.toggle('on');document.body.style.overflow=mn.classList.contains('on')?'hidden':''});mn.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mn.classList.remove('on');document.body.style.overflow=''}));
+// ---- form: opens WhatsApp or mail with the request, never claims it was sent
+let via='wa';document.querySelectorAll('#fm [data-via]').forEach(b=>b.addEventListener('click',()=>via=b.dataset.via));
+$('#fm').addEventListener('submit',e=>{e.preventDefault();const f=e.target;let bad=false;['f_name','f_ph'].forEach(id=>{const ok=!!f[id].value.trim();f[id].parentElement.classList.toggle('bad',!ok);f[id].setAttribute('aria-invalid',!ok);if(!ok&&!bad){bad=true;f[id].focus()}});if(bad)return;
+const L=['Request from the KINETIX website','Name: '+f.f_name.value.trim(),f.f_co.value.trim()&&'Company: '+f.f_co.value.trim(),'Phone: '+f.f_ph.value.trim(),f.f_em.value.trim()&&'Email: '+f.f_em.value.trim(),f.f_msg.value.trim()&&'Project: '+f.f_msg.value.trim(),f.f_file.files.length?'Drawings: '+[...f.f_file.files].map(x=>x.name).join(', ')+' (attached in this chat)':''].filter(Boolean);
+const txt=L.join('\n');const url=via==='mail'?'mailto:info@yourdomain.com?subject='+encodeURIComponent('Request from the KINETIX website')+'&body='+encodeURIComponent(txt):'https://wa.me/201000000000?text='+encodeURIComponent(txt);
+$('#ok').style.display='block';window.open(url,via==='mail'?'_self':'_blank')});
+$('#f_file').addEventListener('change',e=>{const n=e.target.files.length;e.target.parentElement.firstChild.textContent=n?`${n} file${n>1?'s':''} attached`:'Attach drawings or a BOQ (PDF, DWG, images)'});
+// ---- wordmark: inline once (header + footer outline)
+fetch('img/name.svg').then(r=>r.text()).then(t=>{const d=new DOMParser().parseFromString(t,'image/svg+xml'),g=document.getElementById('wm'),big=document.getElementById('big');g.innerHTML='';[...d.documentElement.children].forEach(c=>{g.appendChild(document.importNode(c,true));const k=document.importNode(c,true);if(k.getAttribute('fill')==='currentColor'){k.setAttribute('class','st');k.removeAttribute('fill')}big.appendChild(k)});g.querySelectorAll('[fill="currentColor"]').forEach(p=>p.setAttribute('fill','#fff'));
+ const st=big.querySelector('.st');if(st&&window.gsap&&window.ScrollTrigger&&!RM){const len=st.getTotalLength();st.style.strokeDasharray=len;st.style.strokeDashoffset=len;gsap.to(st,{strokeDashoffset:0,duration:2.4,ease:'power2.inOut',scrollTrigger:{trigger:big,start:'top 85%',once:true}})}}).catch(()=>{});
+// ---- outline font fallback
+if(document.fonts&&document.fonts.load){document.fonts.load('900 20px MontO').then(f=>{if(!f.length)document.documentElement.classList.add('nofo')}).catch(()=>document.documentElement.classList.add('nofo'))}else{document.documentElement.classList.add('nofo')}
+// ---- hero: mosaic canvas slider
+const HS=[{src:'img/hero.jpg',fx:.7,fy:.35},{src:'img/hero2.jpg',fx:.55,fy:.4},{src:'img/hero3.jpg',fx:.6,fy:.45}];
+const cv=$('#mz'),cx=cv.getContext('2d');let W=0,H=0,D=1,cols=12,rows=7,cells=[],cur=0,nxt=-1,t0=0,intro=-1,ready=[],him=[],live=true,loop=false;
+HS.forEach((h,i)=>{const im=new Image();im.src=h.src;im.onload=()=>{ready[i]=1;if(i===0){intro=performance.now();if(!loop){loop=true;requestAnimationFrame(frame)}}};him[i]=im});
+function mkCells(){cells=[];for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const r=Math.random();cells.push({x,y,t:r<.16?-(.35+Math.random()*.6):r<.3?(.25+Math.random()*.7):(Math.random()-.5)*.2,ph:Math.random()*6.3,g:Math.random()<.06,d:Math.random()})}}
+function size(){const r=cv.parentElement.getBoundingClientRect();D=Math.min(1.5,devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.round(W*D);cv.height=Math.round(H*D);const c2=W<760?6:12,r2=W<760?10:7;if(c2!==cols||r2!==rows||!cells.length){cols=c2;rows=r2;mkCells()}}
+size();addEventListener('resize',size);
+function fit(i){const im=him[i],h=HS[i],s=Math.max(W/im.width,H/im.height),w=im.width*s,hh=im.height*s;return[-(w-W)*h.fx,-(hh-H)*h.fy,w,hh]}
+function di(i,a){if(!ready[i])return;cx.globalAlpha=a;const [x,y,w,h]=fit(i);cx.drawImage(him[i],x,y,w,h);cx.globalAlpha=1}
+const ease=p=>1-Math.pow(1-p,3),cl=v=>Math.max(0,Math.min(1,v));
+function frame(now){
+ if(!live){requestAnimationFrame(frame);return}
+ cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,W,H);const cw=W/cols,ch=H/rows;
+ const ip=RM?1:cl((now-intro)/1700);
+ if(ip<1){cells.forEach(c=>{const a=ease(cl((ip-c.d*.55)/.45));if(a<=0)return;cx.save();cx.beginPath();cx.rect(c.x*cw,c.y*ch,cw+1,ch+1);cx.clip();di(cur,a);cx.restore()})}else di(cur,1);
+ if(nxt>=0){const tp=(now-t0)/1500;let done=true;cells.forEach(c=>{const a=ease(cl((tp-c.d*.5)/.5));if(a<1)done=false;if(a<=0)return;cx.save();cx.beginPath();cx.rect(c.x*cw,c.y*ch,cw+1,ch+1);cx.clip();di(nxt,a);cx.restore()});if(done){cur=nxt;nxt=-1}}
+ cells.forEach(c=>{const t=c.t+(RM?0:.1*Math.sin(now/1600+c.ph));if(Math.abs(t)<.04)return;cx.fillStyle=t>0?`rgba(255,255,255,${(t*.16).toFixed(3)})`:`rgba(6,7,8,${(-t*.45).toFixed(3)})`;cx.fillRect(c.x*cw,c.y*ch,cw+1,ch+1)});
+ if('filter' in cx&&ip>=1){cells.forEach(c=>{if(!c.g)return;cx.save();cx.beginPath();cx.rect(c.x*cw,c.y*ch,cw,ch);cx.clip();cx.filter='blur(6px) brightness(1.2)';di(nxt>=0?nxt:cur,1);cx.filter='none';cx.restore()})}
+ cx.strokeStyle='rgba(255,255,255,.07)';cx.lineWidth=1;cx.beginPath();for(let x=1;x<cols;x++){const X=Math.round(x*cw)+.5;cx.moveTo(X,0);cx.lineTo(X,H)}for(let y=1;y<rows;y++){const Y=Math.round(y*ch)+.5;cx.moveTo(0,Y);cx.lineTo(W,Y)}cx.stroke();
+ requestAnimationFrame(frame)}
+new IntersectionObserver(es=>es.forEach(e=>live=e.isIntersecting),{threshold:0}).observe(cv);
+const hs=[...document.querySelectorAll('.hs')],bar=$('#bar');let idx=0,tm;
+function go(i){if(nxt>=0)return;i=(i+hs.length)%hs.length;if(i===idx)return;nxt=i;t0=performance.now();cells.forEach(c=>c.d=Math.random());hs[idx].classList.remove('on');hs[i].classList.add('on');idx=i;$('#cn').textContent='0'+(i+1);restart()}
+function restart(){clearTimeout(tm);bar.classList.remove('run');void bar.offsetWidth;if(!RM){bar.classList.add('run');tm=setTimeout(()=>go(idx+1),7000)}}
+$('#nx').addEventListener('click',()=>go(idx+1));$('#pv').addEventListener('click',()=>go(idx-1));restart();
+// ---- cursor + magnetic
+if(matchMedia('(pointer:fine)').matches&&!RM){const cu=$('#cur');let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cu.firstElementChild.style.transform=`translate(${mx}px,${my}px) translate(-50%,-50%)`},{passive:true});(function f(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;cu.lastElementChild.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`;requestAnimationFrame(f)})();
+ document.addEventListener('mouseover',e=>{cu.classList.toggle('h',!!e.target.closest('a,button,.si,.cc,.sx,label.file'))});
+ document.querySelectorAll('.mg').forEach(el=>{el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();el.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.22}px,${(e.clientY-r.top-r.height/2)*.22}px)`});el.addEventListener('mouseleave',()=>{el.style.transform=''})})}
+// ---- scroll choreography (GSAP + Lenis); everything stays visible without them
+if(window.gsap&&window.ScrollTrigger&&!RM){
+ gsap.registerPlugin(ScrollTrigger);document.documentElement.classList.add('gs');
+ if(window.Lenis){const le=new Lenis({lerp:.085});le.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>le.raf(t*1000));gsap.ticker.lagSmoothing(0);
+  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length<2)return;const el=document.querySelector(id);if(el){e.preventDefault();le.scrollTo(el,{offset:-80,duration:1.4})}}))}
+ ScrollTrigger.batch('.rv',{start:'top 90%',once:true,onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:1.1,ease:'power3.out',stagger:.08,overwrite:true})});
+ gsap.utils.toArray('.wipe').forEach(el=>{gsap.to(el,{clipPath:'inset(0 0% 0 0)',duration:1.4,ease:'power4.inOut',scrollTrigger:{trigger:el,start:'top 85%',once:true}});const im=el.querySelector('img');if(im)gsap.fromTo(im,{scale:1.18},{scale:1,duration:1.8,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 85%',once:true}})});
+ gsap.utils.toArray('.px img').forEach(im=>gsap.fromTo(im,{yPercent:-7},{yPercent:7,ease:'none',scrollTrigger:{trigger:im.parentElement,start:'top bottom',end:'bottom top',scrub:true}}));
+ gsap.utils.toArray('.ln').forEach(el=>gsap.to(el,{scaleX:1,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 92%',once:true}}));
+ gsap.to('#rail i',{width:'100%',ease:'none',scrollTrigger:{trigger:'#ps',start:'top 75%',end:'bottom 55%',scrub:.4}});
+ ScrollTrigger.refresh();
+}
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
